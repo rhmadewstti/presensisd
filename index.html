@@ -1,0 +1,4608 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Presensi Sekolah
+    </title>
+
+
+    <!-- =====================================================
+         TAILWIND
+    ====================================================== -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+
+    <!-- =====================================================
+         FONT AWESOME
+    ====================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+
+    <!-- =====================================================
+         FONT
+    ====================================================== -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        * {
+
+            font-family:
+                "Plus Jakarta Sans",
+                sans-serif;
+
+        }
+
+
+        html {
+
+            scroll-behavior:
+                smooth;
+
+        }
+
+
+        body {
+
+            margin: 0;
+
+            background:
+                #FFFDF5;
+
+            color:
+                #263238;
+
+        }
+
+
+        /* =====================================================
+           SCROLLBAR
+        ====================================================== */
+
+        ::-webkit-scrollbar {
+
+            width:
+                8px;
+
+        }
+
+
+        ::-webkit-scrollbar-track {
+
+            background:
+                #FFFDF5;
+
+        }
+
+
+        ::-webkit-scrollbar-thumb {
+
+            background:
+                #E5E7EB;
+
+            border-radius:
+                20px;
+
+        }
+
+
+        /* =====================================================
+           CARD KELAS
+        ====================================================== */
+
+        .class-card {
+
+            transition:
+                transform .25s ease,
+                border-color .25s ease,
+                background .25s ease,
+                box-shadow .25s ease;
+
+        }
+
+
+        .class-card:hover {
+
+            transform:
+                translateY(-5px);
+
+            background:
+                #FFFFFF;
+
+            border-color:
+                #FFD43B;
+
+            box-shadow:
+                0 20px 45px
+                rgba(38,50,56,.12);
+
+        }
+
+
+        .class-card:active {
+
+            transform:
+                scale(.98);
+
+        }
+
+
+        /* =====================================================
+           MODAL
+        ====================================================== */
+
+        .modal-backdrop {
+
+            background:
+                rgba(38,50,56,.42);
+
+            backdrop-filter:
+                blur(10px);
+
+            -webkit-backdrop-filter:
+                blur(10px);
+
+        }
+
+
+        /* =====================================================
+           INPUT
+        ====================================================== */
+
+        .dark-input {
+
+            background:
+                #FFFFFF;
+
+            border:
+                1px solid #E5E7EB;
+
+            color:
+                #263238;
+
+        }
+
+
+        .dark-input::placeholder {
+
+            color:
+                #94A3B8;
+
+        }
+
+
+        .dark-input:focus {
+
+            outline:
+                none;
+
+            border-color:
+                #4D96FF;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(77,150,255,.12);
+
+        }
+
+
+        /* =====================================================
+           GLOW
+        ====================================================== */
+
+        .hero-glow {
+
+            position:
+                absolute;
+
+            width:
+                400px;
+
+            height:
+                400px;
+
+            background:
+                rgba(255,212,59,.20);
+
+            border-radius:
+                999px;
+
+            filter:
+                blur(80px);
+
+            pointer-events:
+                none;
+
+        }
+
+
+        /* =====================================================
+           LOADING
+        ====================================================== */
+
+        .loading {
+
+            pointer-events:
+                none;
+
+            opacity:
+                .7;
+
+        }
+
+
+
+
+        /* =====================================================
+           TEMA CERIA
+        ====================================================== */
+
+        body {
+
+            background:
+                radial-gradient(
+                    circle at 8% 8%,
+                    rgba(255,212,59,.14),
+                    transparent 28%
+                ),
+
+                radial-gradient(
+                    circle at 92% 24%,
+                    rgba(77,150,255,.10),
+                    transparent 28%
+                ),
+
+                #FFFDF5;
+
+            color:
+                #263238;
+
+        }
+
+
+        header {
+
+            box-shadow:
+                0 4px 20px
+                rgba(38,50,56,.06);
+
+        }
+
+
+        .class-card {
+
+            background:
+                #FFFFFF;
+
+            box-shadow:
+                0 6px 20px
+                rgba(38,50,56,.06);
+
+        }
+
+
+        .class-card:hover {
+
+            background:
+                #FFFFFF;
+
+            border-color:
+                #FFD43B !important;
+
+            box-shadow:
+                0 18px 40px
+                rgba(38,50,56,.12);
+
+        }
+
+
+        footer {
+
+            background:
+                #FFFFFF !important;
+
+        }
+
+
+        /* =====================================================
+           STATUS CARD
+        ====================================================== */
+
+        .status-card {
+
+            transition:
+                transform .2s ease,
+                box-shadow .2s ease;
+
+        }
+
+
+        .status-card:hover {
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 12px 30px
+                rgba(38,50,56,.08);
+
+        }
+
+
+        /* =====================================================
+           TABEL
+        ====================================================== */
+
+        .table-row {
+
+            transition:
+                background .15s ease;
+
+        }
+
+
+        .table-row:hover {
+
+            background:
+                #F8FAFC;
+
+        }
+
+
+        /* =====================================================
+           REFRESH
+        ====================================================== */
+
+        .refresh-spin {
+
+            animation:
+                spin 1s linear infinite;
+
+        }
+
+
+        @keyframes spin {
+
+            from {
+
+                transform:
+                    rotate(0deg);
+
+            }
+
+            to {
+
+                transform:
+                    rotate(360deg);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           EMPTY
+        ====================================================== */
+
+        .empty-box {
+
+            min-height:
+                180px;
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header
+    class="
+        fixed
+        top-0
+        left-0
+        right-0
+        z-50
+        bg-white/95
+        backdrop-blur-xl
+        border-b
+        border-slate-200
+    "
+>
+
+    <div
+        class="
+            max-w-7xl
+            mx-auto
+            px-5
+            lg:px-8
+            h-[76px]
+            flex
+            items-center
+            justify-between
+        "
+    >
+
+        <a
+            href="#beranda"
+            class="
+                flex
+                items-center
+                gap-3
+            "
+        >
+
+            <div
+                class="
+                    w-10
+                    h-10
+                    rounded-xl
+                    flex
+                    items-center
+                    justify-center
+                    overflow-hidden
+                "
+            >
+
+                <img
+                    src="logo.png"
+                    alt="Logo Sekolah"
+                    class="
+                        w-full
+                        h-full
+                        object-contain
+                    "
+                >
+
+            </div>
+
+
+            <div>
+
+                <p
+                    class="
+                        text-slate-800
+                        font-extrabold
+                        text-sm
+                    "
+                >
+                    SD NEGERI 1 CANGKRING
+                </p>
+
+                <p
+                    class="
+                        text-slate-500
+                        text-[11px]
+                        mt-0.5
+                    "
+                >
+                    Sistem Presensi
+                </p>
+
+            </div>
+
+        </a>
+
+
+        <a
+            href="admin.html"
+            class="
+                flex
+                items-center
+                gap-2
+                px-4
+                py-2.5
+                rounded-xl
+                bg-grey-200
+                text-zinc-950
+                text-sm
+                font-bold
+                hover:bg-yellow-300
+                transition
+            "
+        >
+
+            <i
+                class="
+                    fa-solid
+                    fa-shield-halved
+                "
+            ></i>
+
+            <span>
+                Rekap
+            </span>
+
+        </a>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section
+    id="beranda"
+    class="
+        relative
+        overflow-hidden
+        pt-36
+        pb-20
+        px-5
+    "
+>
+
+    <div
+        class="
+            hero-glow
+            top-10
+            left-1/2
+        "
+    ></div>
+
+
+    <div
+        class="
+            relative
+            max-w-7xl
+            mx-auto
+        "
+    >
+
+        <div
+            class="
+                inline-flex
+                items-center
+                gap-2
+                border
+                border-slate-200
+                bg-white
+                px-3.5
+                py-2
+                rounded-full
+                text-xs
+                font-semibold
+                text-slate-700
+                mb-7
+            "
+        >
+
+            <span
+                class="
+                    w-1.5
+                    h-1.5
+                    rounded-full
+                    bg-emerald-500
+                "
+            ></span>
+
+            PORTAL PRESENSI SEKOLAH
+
+        </div>
+
+
+        <h1
+            class="
+                max-w-4xl
+                text-4xl
+                text-slate-500
+                sm:text-5xl
+                lg:text-7xl
+                font-extrabold
+                tracking-tight
+                leading-[1.02]
+            "
+        >
+
+            Presensi Siswa
+
+            <span
+                class="
+                    block
+                    text-blue-500
+                "
+            >
+                SD NEGERI 1 CANGKRING.
+            </span>
+
+        </h1>
+
+
+        <p
+            class="
+                max-w-2xl
+                mt-7
+                text-slate-600
+                text-base
+                sm:text-lg
+                leading-relaxed
+            "
+        >
+
+            Pilih kelas untuk mengakses halaman
+            presensi harian siswa secara langsung.
+
+        </p>
+
+
+        <div
+            class="
+                mt-10
+                flex
+                flex-wrap
+                gap-3
+            "
+        >
+
+            <div
+                class="
+                    px-4
+                    py-2.5
+                    rounded-xl
+                    bg-white
+                    border
+                    border-slate-200
+                    text-sm
+                    text-slate-700
+                "
+            >
+
+                <i
+                    class="
+                        fa-solid
+                        fa-users
+                        mr-2
+                        text-slate-500
+                    "
+                ></i>
+
+                <span id="infoTahunAjaran">
+                    Memuat...
+                </span>
+
+            </div>
+
+
+            <div
+                class="
+                    px-4
+                    py-2.5
+                    rounded-xl
+                    bg-white
+                    border
+                    border-slate-200
+                    text-sm
+                    text-slate-700
+                "
+            >
+
+                <i
+                    class="
+                        fa-solid
+                        fa-calendar-check
+                        mr-2
+                        text-slate-500
+                    "
+                ></i>
+
+                <span id="infoSemester">
+                    Memuat...
+                </span>
+
+            </div>
+
+
+            <div
+                class="
+                    px-4
+                    py-2.5
+                    rounded-xl
+                    bg-white
+                    border
+                    border-slate-200
+                    text-sm
+                    text-slate-700
+                "
+            >
+
+                <i
+                    class="
+                        fa-solid
+                        fa-calendar
+                        mr-2
+                        text-slate-500
+                    "
+                ></i>
+
+                <span id="infoBulan">
+                    Memuat...
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     CARD KELAS
+========================================================= -->
+
+<section
+    id="kelas"
+    class="
+        px-5
+        pb-24
+    "
+>
+
+    <div
+        class="
+            max-w-7xl
+            mx-auto
+        "
+    >
+
+        <div
+            class="
+                flex
+                flex-col
+                sm:flex-row
+                sm:items-end
+                sm:justify-between
+                gap-3
+                mb-7
+            "
+        >
+
+            <div>
+
+                <p
+                    class="
+                        text-xs
+                        font-bold
+                        tracking-[.2em]
+                        uppercase
+                        text-slate-500
+                    "
+                >
+                    Akses Kelas
+                </p>
+
+                <h2
+                    class="
+                        text-2xl
+                        sm:text-3xl
+                        font-extrabold
+                        mt-2
+                        text-slate-800
+                    "
+                >
+                    Pilih Kelas
+                </h2>
+
+            </div>
+
+
+            <p
+                class="
+                    text-sm
+                    text-slate-500
+                "
+            >
+                Akses langsung
+            </p>
+
+        </div>
+
+
+
+        <div
+            class="
+                grid
+                grid-cols-1
+                sm:grid-cols-2
+                lg:grid-cols-3
+                gap-4
+            "
+        >
+
+
+            <!-- KELAS 1 -->
+
+            <a
+                href="absensiKelas1.html"
+                class="
+                    class-card
+                    relative
+                    overflow-hidden
+                    text-left
+                    bg-white
+                    border
+                    border-slate-200
+                    rounded-2xl
+                    p-6
+                "
+            >
+
+                <div
+                    class="
+                        absolute
+                        top-0
+                        left-0
+                        right-0
+                        h-1
+                        bg-red-500
+                    "
+                ></div>
+
+
+                <div
+                    class="
+                        w-12
+                        h-12
+                        rounded-xl
+                        bg-red-400
+                        flex
+                        items-center
+                        justify-center
+                        text-white
+                        font-extrabold
+                        text-lg
+                    "
+                >
+                    1
+                </div>
+
+
+                <div class="mt-7">
+
+                    <p
+                        class="
+                            text-xs
+                            font-bold
+                            uppercase
+                            tracking-widest
+                            text-red-400
+                        "
+                    >
+                        Kelas 1
+                    </p>
+
+                    <h3
+                        class="
+                            mt-2
+                            text-lg
+                            font-bold
+                            text-slate-800
+                        "
+                    >
+                        Lilin Nurdaniyah, S.Pd.
+                    </h3>
+
+                    <p
+                        class="
+                            mt-1
+                            text-sm
+                            text-slate-500
+                        "
+                    >
+                        Klik untuk melakukan presensi
+                    </p>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- KELAS 2 -->
+
+            <a
+                href="absensiKelas2.html"
+                class="
+                    class-card
+                    relative
+                    overflow-hidden
+                    text-left
+                    bg-white
+                    border
+                    border-slate-200
+                    rounded-2xl
+                    p-6
+                "
+            >
+
+                <div
+                    class="
+                        absolute
+                        top-0
+                        left-0
+                        right-0
+                        h-1
+                        bg-orange-500
+                    "
+                ></div>
+
+
+                <div
+                    class="
+                        w-12
+                        h-12
+                        rounded-xl
+                        bg-orange-400
+                        flex
+                        items-center
+                        justify-center
+                        text-white
+                        font-extrabold
+                        text-lg
+                    "
+                >
+                    2
+                </div>
+
+
+                <div class="mt-7">
+
+                    <p
+                        class="
+                            text-xs
+                            font-bold
+                            uppercase
+                            tracking-widest
+                            text-orange-400
+                        "
+                    >
+                        Kelas 2
+                    </p>
+
+                    <h3
+                        class="
+                            mt-2
+                            text-lg
+                            font-bold
+                            text-slate-800
+                        "
+                    >
+                        Wahyu Nurdiyantoro, S.Pd.
+                    </h3>
+
+                    <p
+                        class="
+                            mt-1
+                            text-sm
+                            text-slate-500
+                        "
+                    >
+                        Klik untuk melakukan presensi
+                    </p>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- KELAS 3 -->
+
+            <a
+                href="absensiKelas3.html"
+                class="
+                    class-card
+                    relative
+                    overflow-hidden
+                    text-left
+                    bg-white
+                    border
+                    border-slate-200
+                    rounded-2xl
+                    p-6
+                "
+            >
+
+                <div
+                    class="
+                        absolute
+                        top-0
+                        left-0
+                        right-0
+                        h-1
+                        bg-yellow-400
+                    "
+                ></div>
+
+
+                <div
+                    class="
+                        w-12
+                        h-12
+                        rounded-xl
+                        bg-yellow-400
+                        flex
+                        items-center
+                        justify-center
+                        font-extrabold
+                        text-lg
+                        text-white
+                    "
+                >
+                    3
+                </div>
+
+
+                <div class="mt-7">
+
+                    <p
+                        class="
+                            text-xs
+                            font-bold
+                            uppercase
+                            tracking-widest
+                            text-yellow-500
+                        "
+                    >
+                        Kelas 3
+                    </p>
+
+                    <h3
+                        class="
+                            mt-2
+                            text-lg
+                            font-bold
+                            text-slate-800
+                        "
+                    >
+                        Partin, S.Pd.
+                    </h3>
+
+                    <p
+                        class="
+                            mt-1
+                            text-sm
+                            text-slate-500
+                        "
+                    >
+                        Klik untuk melakukan presensi
+                    </p>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- KELAS 4 -->
+
+            <a
+                href="absensiKelas4.html"
+                class="
+                    class-card
+                    relative
+                    overflow-hidden
+                    text-left
+                    bg-white
+                    border
+                    border-slate-200
+                    rounded-2xl
+                    p-6
+                "
+            >
+
+                <div
+                    class="
+                        absolute
+                        top-0
+                        left-0
+                        right-0
+                        h-1
+                        bg-green-500
+                    "
+                ></div>
+
+
+                <div
+                    class="
+                        w-12
+                        h-12
+                        rounded-xl
+                        bg-green-400
+                        flex
+                        items-center
+                        justify-center
+                        font-extrabold
+                        text-lg
+                        text-white
+                    "
+                >
+                    4
+                </div>
+
+
+                <div class="mt-7">
+
+                    <p
+                        class="
+                            text-xs
+                            font-bold
+                            uppercase
+                            tracking-widest
+                            text-green-500
+                        "
+                    >
+                        Kelas 4
+                    </p>
+
+                    <h3
+                        class="
+                            mt-2
+                            text-lg
+                            font-bold
+                            text-slate-800
+                        "
+                    >
+                        Titi Dwijayanti, S.Pd. SD
+                    </h3>
+
+                    <p
+                        class="
+                            mt-1
+                            text-sm
+                            text-slate-500
+                        "
+                    >
+                        Klik untuk melakukan presensi
+                    </p>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- KELAS 5 -->
+
+            <a
+                href="absensiKelas5.html"
+                class="
+                    class-card
+                    relative
+                    overflow-hidden
+                    text-left
+                    bg-white
+                    border
+                    border-slate-200
+                    rounded-2xl
+                    p-6
+                "
+            >
+
+                <div
+                    class="
+                        absolute
+                        top-0
+                        left-0
+                        right-0
+                        h-1
+                        bg-blue-500
+                    "
+                ></div>
+
+
+                <div
+                    class="
+                        w-12
+                        h-12
+                        rounded-xl
+                        bg-blue-400
+                        flex
+                        items-center
+                        justify-center
+                        font-extrabold
+                        text-lg
+                        text-white
+                    "
+                >
+                    5
+                </div>
+
+
+                <div class="mt-7">
+
+                    <p
+                        class="
+                            text-xs
+                            font-bold
+                            uppercase
+                            tracking-widest
+                            text-blue-500
+                        "
+                    >
+                        Kelas 5
+                    </p>
+
+                    <h3
+                        class="
+                            mt-2
+                            text-lg
+                            font-bold
+                            text-slate-800
+                        "
+                    >
+                        Diana, S.Pd.
+                    </h3>
+
+                    <p
+                        class="
+                            mt-1
+                            text-sm
+                            text-slate-500
+                        "
+                    >
+                        Klik untuk melakukan presensi
+                    </p>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- KELAS 6 -->
+
+            <a
+                href="absensiKelas6.html"
+                class="
+                    class-card
+                    relative
+                    overflow-hidden
+                    text-left
+                    bg-white
+                    border
+                    border-slate-200
+                    rounded-2xl
+                    p-6
+                "
+            >
+
+                <div
+                    class="
+                        absolute
+                        top-0
+                        left-0
+                        right-0
+                        h-1
+                        bg-purple-500
+                    "
+                ></div>
+
+
+                <div
+                    class="
+                        w-12
+                        h-12
+                        rounded-xl
+                        bg-purple-400
+                        flex
+                        items-center
+                        justify-center
+                        font-extrabold
+                        text-lg
+                        text-white
+                    "
+                >
+                    6
+                </div>
+
+
+                <div class="mt-7">
+
+                    <p
+                        class="
+                            text-xs
+                            font-bold
+                            uppercase
+                            tracking-widest
+                            text-purple-500
+                        "
+                    >
+                        Kelas 6
+                    </p>
+
+                    <h3
+                        class="
+                            mt-2
+                            text-lg
+                            font-bold
+                            text-slate-800
+                        "
+                    >
+                        Yuliani Nur Santi, S.Pd.
+                    </h3>
+
+                    <p
+                        class="
+                            mt-1
+                            text-sm
+                            text-slate-500
+                        "
+                    >
+                        Klik untuk melakukan presensi
+                    </p>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     REKAP HARIAN SEKOLAH
+========================================================= -->
+
+<section
+    id="bagan-rekap"
+    class="px-5 pb-24"
+>
+
+    <div class="max-w-7xl mx-auto">
+
+        <div class="mb-7">
+
+            <p
+                class="
+                    text-xs
+                    font-bold
+                    tracking-[.2em]
+                    uppercase
+                    text-slate-500
+                "
+            >
+                Monitoring Presensi
+            </p>
+
+            <h2
+                class="
+                    text-2xl
+                    sm:text-3xl
+                    font-extrabold
+                    mt-2
+                    text-slate-800
+                "
+            >
+                Rekap Presensi Hari Ini
+            </h2>
+
+            <p
+                class="
+                    text-sm
+                    text-slate-500
+                    mt-2
+                "
+            >
+                Pantau kelas yang belum melakukan presensi dan siswa yang tidak masuk hari ini.
+            </p>
+
+        </div>
+
+
+
+        <!-- RINGKASAN -->
+
+        <div
+            class="
+                grid
+                grid-cols-1
+                sm:grid-cols-3
+                gap-4
+                mb-6
+            "
+        >
+
+            <div
+                class="
+                    rounded-2xl
+                    border
+                    border-red-100
+                    bg-red-50
+                    p-5
+                "
+            >
+
+                <div class="flex items-center gap-3">
+
+                    <div
+                        class="
+                            w-11
+                            h-11
+                            rounded-xl
+                            bg-red-100
+                            text-red-600
+                            flex
+                            items-center
+                            justify-center
+                        "
+                    >
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+
+                    <div>
+
+                        <p
+                            class="
+                                text-xs
+                                font-bold
+                                uppercase
+                                tracking-wider
+                                text-red-500
+                            "
+                        >
+                            Belum Presensi
+                        </p>
+
+                        <p
+                            id="jumlahKelasBelum"
+                            class="
+                                text-3xl
+                                font-extrabold
+                                text-red-700
+                                mt-1
+                            "
+                        >
+                            —
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div
+                class="
+                    rounded-2xl
+                    border
+                    border-emerald-100
+                    bg-emerald-50
+                    p-5
+                "
+            >
+
+                <div class="flex items-center gap-3">
+
+                    <div
+                        class="
+                            w-11
+                            h-11
+                            rounded-xl
+                            bg-emerald-100
+                            text-emerald-600
+                            flex
+                            items-center
+                            justify-center
+                        "
+                    >
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                    <div>
+
+                        <p
+                            class="
+                                text-xs
+                                font-bold
+                                uppercase
+                                tracking-wider
+                                text-emerald-600
+                            "
+                        >
+                            Sudah Presensi
+                        </p>
+
+                        <p
+                            id="jumlahKelasSudah"
+                            class="
+                                text-3xl
+                                font-extrabold
+                                text-emerald-700
+                                mt-1
+                            "
+                        >
+                            —
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div
+                class="
+                    rounded-2xl
+                    border
+                    border-amber-100
+                    bg-amber-50
+                    p-5
+                "
+            >
+
+                <div class="flex items-center gap-3">
+
+                    <div
+                        class="
+                            w-11
+                            h-11
+                            rounded-xl
+                            bg-amber-100
+                            text-amber-600
+                            flex
+                            items-center
+                            justify-center
+                        "
+                    >
+                        <i class="fa-solid fa-user-xmark"></i>
+                    </div>
+
+                    <div>
+
+                        <p
+                            class="
+                                text-xs
+                                font-bold
+                                uppercase
+                                tracking-wider
+                                text-amber-600
+                            "
+                        >
+                            Tidak Masuk
+                        </p>
+
+                        <p
+                            id="jumlahSiswaTidakMasuk"
+                            class="
+                                text-3xl
+                                font-extrabold
+                                text-amber-700
+                                mt-1
+                            "
+                        >
+                            —
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- KELAS BELUM PRESENSI -->
+
+        <div
+            class="
+                bg-white
+                border
+                border-slate-200
+                rounded-3xl
+                shadow-sm
+                p-5
+                sm:p-7
+                mb-6
+            "
+        >
+
+            <div
+                class="
+                    flex
+                    items-center
+                    justify-between
+                    gap-3
+                    mb-6
+                "
+            >
+
+                <div>
+
+                    <h3
+                        class="
+                            text-lg
+                            font-extrabold
+                            text-slate-800
+                        "
+                    >
+                        Kelas Belum Presensi
+                    </h3>
+
+                    <p
+                        class="
+                            text-xs
+                            text-slate-500
+                            mt-1
+                        "
+                    >
+                        Kelas yang belum menyelesaikan presensi hari ini.
+                    </p>
+
+                </div>
+
+                <div
+                    id="statusPengecekan"
+                    class="
+                        text-xs
+                        font-semibold
+                        text-slate-500
+                    "
+                >
+                    Memeriksa...
+                </div>
+
+            </div>
+
+
+            <div
+                id="daftarKelasBelum"
+                class="
+                    grid
+                    grid-cols-1
+                    sm:grid-cols-2
+                    lg:grid-cols-3
+                    gap-4
+                "
+            >
+
+                <div
+                    class="
+                        col-span-full
+                        text-center
+                        py-10
+                        text-sm
+                        text-slate-400
+                    "
+                >
+
+                    <i class="fa-solid fa-spinner fa-spin mr-2"></i>
+
+                    Memeriksa presensi kelas...
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- SISWA TIDAK MASUK -->
+
+        <div
+            class="
+                bg-white
+                border
+                border-slate-200
+                rounded-3xl
+                shadow-sm
+                p-5
+                sm:p-7
+            "
+        >
+
+            <div
+                class="
+                    flex
+                    items-center
+                    justify-between
+                    gap-3
+                    mb-6
+                "
+            >
+
+                <div>
+
+                    <h3
+                        class="
+                            text-lg
+                            font-extrabold
+                            text-slate-800
+                        "
+                    >
+                        Siswa Tidak Masuk Hari Ini
+                    </h3>
+
+                    <p
+                        class="
+                            text-xs
+                            text-slate-500
+                            mt-1
+                        "
+                    >
+                        Daftar siswa dengan status Sakit, Izin, atau Alpha.
+                    </p>
+
+                </div>
+
+                <div
+                    class="
+                        px-3
+                        py-2
+                        rounded-xl
+                        bg-slate-50
+                        border
+                        border-slate-100
+                        text-xs
+                        font-bold
+                        text-slate-600
+                    "
+                >
+
+                    <i class="fa-solid fa-calendar-day mr-1"></i>
+
+                    Hari Ini
+
+                </div>
+
+            </div>
+
+
+
+            <div class="overflow-x-auto">
+
+                <table class="w-full text-sm">
+
+                    <thead>
+
+                        <tr
+                            class="
+                                border-b
+                                border-slate-100
+                                text-left
+                            "
+                        >
+
+                            <th
+                                class="
+                                    px-4
+                                    py-3
+                                    text-xs
+                                    font-bold
+                                    uppercase
+                                    tracking-wider
+                                    text-slate-500
+                                "
+                            >
+                                Kelas
+                            </th>
+
+                            <th
+                                class="
+                                    px-4
+                                    py-3
+                                    text-xs
+                                    font-bold
+                                    uppercase
+                                    tracking-wider
+                                    text-slate-500
+                                "
+                            >
+                                Nama Siswa
+                            </th>
+
+                            <th
+                                class="
+                                    px-4
+                                    py-3
+                                    text-xs
+                                    font-bold
+                                    uppercase
+                                    tracking-wider
+                                    text-slate-500
+                                "
+                            >
+                                Status
+                            </th>
+
+                            <th
+                                class="
+                                    px-4
+                                    py-3
+                                    text-xs
+                                    font-bold
+                                    uppercase
+                                    tracking-wider
+                                    text-slate-500
+                                "
+                            >
+                                Keterangan
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="tabelSiswaTidakMasuk">
+
+                        <tr>
+
+                            <td
+                                colspan="4"
+                                class="
+                                    px-4
+                                    py-10
+                                    text-center
+                                    text-slate-400
+                                "
+                            >
+
+                                <i class="fa-solid fa-spinner fa-spin mr-2"></i>
+
+                                Mengambil data siswa...
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer
+    class="
+        bg-white
+        border-t
+        border-slate-100
+        px-5
+        py-12
+    "
+>
+
+    <div class="max-w-7xl mx-auto">
+
+        <div
+            class="
+                flex
+                flex-col
+                md:flex-row
+                md:items-center
+                md:justify-between
+                gap-8
+            "
+        >
+
+            <div>
+
+                <div
+                    class="
+                        flex
+                        items-center
+                        gap-3
+                    "
+                >
+
+                    <div
+                        class="
+                            w-10
+                            h-10
+                            rounded-xl
+                            overflow-hidden
+                            flex
+                            items-center
+                            justify-center
+                        "
+                    >
+
+                        <img
+                            src="logo.png"
+                            alt="Logo"
+                            class="
+                                w-full
+                                h-full
+                                object-contain
+                            "
+                        >
+
+                    </div>
+
+
+                    <div>
+
+                        <p
+                            class="
+                                text-sm
+                                font-bold
+                                text-slate-800
+                            "
+                        >
+                            SD NEGERI 1 CANGKRING
+                        </p>
+
+                        <p
+                            class="
+                                text-xs
+                                text-slate-500
+                                mt-1
+                            "
+                        >
+                            Sistem Presensi Sekolah
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="
+                    text-left
+                    md:text-right
+                "
+            >
+
+                <p
+                    class="
+                        text-sm
+                        text-slate-500
+                    "
+                >
+                    Portal Presensi Siswa
+                </p>
+
+                <p
+                    class="
+                        text-xs
+                        text-slate-500
+                        mt-1
+                    "
+                >
+                    © 2026 SD NEGERI 1 CANGKRING
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="
+                mt-10
+                pt-5
+                border-t
+                border-slate-100
+                flex
+                flex-col
+                sm:flex-row
+                sm:justify-between
+                gap-2
+                text-[11px]
+                text-slate-500
+            "
+        >
+
+            <span>
+                2026 - Siswa PKL
+            </span>
+
+            <span>
+                SD NEGERI 1 CANGKRING
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+/* =========================================================
+   KONFIGURASI API
+========================================================= */
+
+const API_URL =
+    "https://script.google.com/macros/s/AKfycbwEReypRV0TyiEzQlq4uQVzjaIPtNAGngIRuUjOJrYD7pkrnPXvSOCmxDMsBAcmH7VZ/exec";
+
+
+/* =========================================================
+   DATA KELAS
+========================================================= */
+
+const DATA_KELAS = {
+
+    1: {
+        nama: "Lilin Nurdaniyah, S.Pd.",
+        url: "absensiKelas1.html",
+        warna: "red"
+    },
+
+    2: {
+        nama: "Wahyu Nurdiyantoro, S.Pd.",
+        url: "absensiKelas2.html",
+        warna: "orange"
+    },
+
+    3: {
+        nama: "Partin, S.Pd.",
+        url: "absensiKelas3.html",
+        warna: "yellow"
+    },
+
+    4: {
+        nama: "Titi Dwijayanti, S.Pd. SD",
+        url: "absensiKelas4.html",
+        warna: "green"
+    },
+
+    5: {
+        nama: "Diana, S.Pd.",
+        url: "absensiKelas5.html",
+        warna: "blue"
+    },
+
+    6: {
+        nama: "Yuliani Nur Santi, S.Pd.",
+        url: "absensiKelas6.html",
+        warna: "purple"
+    }
+
+};
+
+
+/* =========================================================
+   ESCAPE HTML
+========================================================= */
+
+function escapeHTML(value) {
+
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+}
+
+
+/* =========================================================
+   UNWRAP RESPONSE API
+========================================================= */
+
+function unwrapAPI(response) {
+
+    if (!response) {
+
+        return {};
+
+    }
+
+
+    /*
+     * Jika API mengirim:
+     *
+     * {
+     *   success: true,
+     *   data: {...}
+     * }
+     *
+     * maka ambil isi data.
+     */
+
+    if (
+        response.data !== undefined &&
+        response.data !== null &&
+        typeof response.data === "object"
+    ) {
+
+        return response.data;
+
+    }
+
+
+    return response;
+
+}
+
+
+/* =========================================================
+   BOOLEAN NORMALIZER
+========================================================= */
+
+function toBoolean(value) {
+
+    if (
+        value === true ||
+        value === 1
+    ) {
+
+        return true;
+
+    }
+
+
+    if (
+        typeof value === "string"
+    ) {
+
+        const text =
+            value
+                .trim()
+                .toLowerCase();
+
+
+        return (
+            text === "true" ||
+            text === "1" ||
+            text === "yes" ||
+            text === "ya"
+        );
+
+    }
+
+
+    return false;
+
+}
+
+
+/* =========================================================
+   GET API
+========================================================= */
+
+async function getAPI(
+    action,
+    kelas = "",
+    tanggal = ""
+) {
+
+    let url =
+        `${API_URL}?action=${encodeURIComponent(action)}`;
+
+
+    if (kelas !== "") {
+
+        url +=
+            `&kelas=${encodeURIComponent(kelas)}`;
+
+    }
+
+
+    if (tanggal !== "") {
+
+        url +=
+            `&tanggal=${encodeURIComponent(tanggal)}`;
+
+    }
+
+
+    console.log(
+        "REQUEST API:",
+        url
+    );
+
+
+    const response =
+        await fetch(
+            url,
+            {
+                method: "GET",
+                cache: "no-store"
+            }
+        );
+
+
+    if (!response.ok) {
+
+        throw new Error(
+            `HTTP ${response.status}`
+        );
+
+    }
+
+
+    const json =
+        await response.json();
+
+
+    console.log(
+        `RESPONSE ${action}:`,
+        json
+    );
+
+
+    console.log(
+        `RESPONSE JSON LENGKAP ${action}:`,
+        JSON.stringify(
+            json,
+            null,
+            2
+        )
+    );
+
+
+    if (!json) {
+
+        throw new Error(
+            "API tidak memberikan response."
+        );
+
+    }
+
+
+    /*
+     * API benar-benar error.
+     */
+
+    if (
+        json.status === "error" ||
+        json.success === false
+    ) {
+
+        throw new Error(
+            json.message ||
+            "API gagal memberikan data."
+        );
+
+    }
+
+
+    return json;
+
+}
+
+
+/* =========================================================
+   TANGGAL HARI INI
+========================================================= */
+
+function getTanggalHariIni() {
+
+    const sekarang =
+        new Date();
+
+
+    return sekarang.getDate();
+
+}
+
+
+/* =========================================================
+   NAMA BULAN SEKARANG
+========================================================= */
+
+function getNamaBulanSekarang() {
+
+    const bulan = [
+
+        "Januari",
+        "Februari",
+        "Maret",
+        "April",
+        "Mei",
+        "Juni",
+        "Juli",
+        "Agustus",
+        "September",
+        "Oktober",
+        "November",
+        "Desember"
+
+    ];
+
+
+    return bulan[
+        new Date().getMonth()
+    ];
+
+}
+
+
+/* =========================================================
+   BADGE STATUS
+========================================================= */
+
+function badgeStatus(status) {
+
+    const kode =
+        String(status || "")
+            .trim()
+            .toUpperCase();
+
+
+    if (
+        kode === "S" ||
+        kode === "SAKIT"
+    ) {
+
+        return `
+            <span
+                class="
+                    inline-flex
+                    items-center
+                    gap-1.5
+                    px-2.5
+                    py-1.5
+                    rounded-lg
+                    bg-amber-100
+                    text-amber-700
+                    text-xs
+                    font-bold
+                "
+            >
+                <i class="fa-solid fa-notes-medical"></i>
+                Sakit
+            </span>
+        `;
+
+    }
+
+
+    if (
+        kode === "I" ||
+        kode === "IZIN"
+    ) {
+
+        return `
+            <span
+                class="
+                    inline-flex
+                    items-center
+                    gap-1.5
+                    px-2.5
+                    py-1.5
+                    rounded-lg
+                    bg-blue-100
+                    text-blue-700
+                    text-xs
+                    font-bold
+                "
+            >
+                <i class="fa-solid fa-circle-info"></i>
+                Izin
+            </span>
+        `;
+
+    }
+
+
+    if (
+        kode === "A" ||
+        kode === "ALPHA"
+    ) {
+
+        return `
+            <span
+                class="
+                    inline-flex
+                    items-center
+                    gap-1.5
+                    px-2.5
+                    py-1.5
+                    rounded-lg
+                    bg-red-100
+                    text-red-700
+                    text-xs
+                    font-bold
+                "
+            >
+                <i class="fa-solid fa-circle-xmark"></i>
+                Alpha
+            </span>
+        `;
+
+    }
+
+
+    if (
+        kode === "H" ||
+        kode === "HADIR"
+    ) {
+
+        return `
+            <span
+                class="
+                    inline-flex
+                    items-center
+                    gap-1.5
+                    px-2.5
+                    py-1.5
+                    rounded-lg
+                    bg-emerald-100
+                    text-emerald-700
+                    text-xs
+                    font-bold
+                "
+            >
+                <i class="fa-solid fa-circle-check"></i>
+                Hadir
+            </span>
+        `;
+
+    }
+
+
+    return `
+        <span
+            class="
+                inline-flex
+                items-center
+                gap-1.5
+                px-2.5
+                py-1.5
+                rounded-lg
+                bg-slate-100
+                text-slate-600
+                text-xs
+                font-bold
+            "
+        >
+            ${escapeHTML(status || "-")}
+        </span>
+    `;
+
+}
+
+
+/* =========================================================
+   TAMPILKAN INFORMASI UMUM
+========================================================= */
+
+function tampilkanInformasiAPI(data) {
+
+    if (!data) {
+
+        return;
+
+    }
+
+
+    const sumber =
+        unwrapAPI(data);
+
+
+    const tahun =
+        sumber.tahun_ajaran ??
+        sumber.tahunAjaran ??
+        sumber.tahun ??
+        "-";
+
+
+    const semester =
+        sumber.semester ??
+        "-";
+
+
+    const bulan =
+        sumber.bulan ??
+        getNamaBulanSekarang();
+
+
+    const elTahun =
+        document.getElementById(
+            "infoTahunAjaran"
+        );
+
+
+    const elSemester =
+        document.getElementById(
+            "infoSemester"
+        );
+
+
+    const elBulan =
+        document.getElementById(
+            "infoBulan"
+        );
+
+
+    if (elTahun) {
+
+        elTahun.textContent =
+            tahun;
+
+    }
+
+
+    if (elSemester) {
+
+        elSemester.textContent =
+            semester;
+
+    }
+
+
+    if (elBulan) {
+
+        elBulan.textContent =
+            bulan;
+
+    }
+
+}
+
+
+/* =========================================================
+   AMBIL DETAIL PRESENSI
+========================================================= */
+
+function ambilDetailPresensi(response) {
+
+    const data =
+        unwrapAPI(response);
+
+
+    /*
+     * Bentuk langsung:
+     *
+     * {
+     *   detail: [...]
+     * }
+     */
+
+    if (
+        Array.isArray(data.detail)
+    ) {
+
+        return data.detail;
+
+    }
+
+
+    /*
+     * Bentuk:
+     *
+     * {
+     *   data: [...]
+     * }
+     */
+
+    if (
+        Array.isArray(data.data)
+    ) {
+
+        return data.data;
+
+    }
+
+
+    /*
+     * Bentuk alternatif.
+     */
+
+    if (
+        Array.isArray(data.presensi)
+    ) {
+
+        return data.presensi;
+
+    }
+
+
+    if (
+        Array.isArray(data.daftar)
+    ) {
+
+        return data.daftar;
+
+    }
+
+
+    if (
+        Array.isArray(data.siswa)
+    ) {
+
+        return data.siswa;
+
+    }
+
+
+    return [];
+
+}
+
+
+/* =========================================================
+   AMBIL JUMLAH SISWA
+========================================================= */
+
+function ambilJumlahSiswa(
+    data,
+    detail
+) {
+
+    const nilai =
+        data.jumlahSiswa ??
+        data.jumlah_siswa ??
+        data.total_siswa ??
+        data.totalSiswa;
+
+
+    if (
+        nilai !== undefined &&
+        nilai !== null &&
+        nilai !== ""
+    ) {
+
+        const angka =
+            Number(nilai);
+
+
+        if (
+            Number.isFinite(angka)
+        ) {
+
+            return angka;
+
+        }
+
+    }
+
+
+    /*
+     * Fallback terakhir:
+     * jumlah detail siswa.
+     */
+
+    return detail.length;
+
+}
+
+
+/* =========================================================
+   AMBIL JUMLAH TERISI
+========================================================= */
+
+function ambilJumlahTerisi(
+    data,
+    detail
+) {
+
+    const nilai =
+        data.jumlahTerisi ??
+        data.jumlah_terisi ??
+        data.totalTerisi ??
+        data.total_terisi ??
+        data.sudahDiisi ??
+        data.total_sudah_diisi;
+
+
+    if (
+        nilai !== undefined &&
+        nilai !== null &&
+        nilai !== ""
+    ) {
+
+        const angka =
+            Number(nilai);
+
+
+        if (
+            Number.isFinite(angka)
+        ) {
+
+            return angka;
+
+        }
+
+    }
+
+
+    /*
+     * Kalau API tidak mengirim jumlahTerisi,
+     * hitung dari detail.
+     */
+
+    if (
+        detail.length > 0
+    ) {
+
+        let total =
+            0;
+
+
+        detail.forEach(
+            siswa => {
+
+                if (!siswa) {
+
+                    return;
+
+                }
+
+
+                const status =
+                    String(
+                        siswa.status ??
+                        siswa.kehadiran ??
+                        siswa.kode ??
+                        ""
+                    )
+                    .trim()
+                    .toUpperCase();
+
+
+                if (status !== "") {
+
+                    total++;
+
+                }
+
+            }
+        );
+
+
+        return total;
+
+    }
+
+
+    return 0;
+
+}
+
+
+/* =========================================================
+   CEK STATUS SUDAH PRESENSI
+========================================================= */
+
+function cekSudahPresensi(
+    data,
+    jumlahSiswa,
+    jumlahTerisi
+) {
+
+    /*
+     * Prioritas pertama:
+     * field yang memang diberikan API.
+     */
+
+    if (
+        toBoolean(
+            data.sudah
+        )
+    ) {
+
+        return true;
+
+    }
+
+
+    if (
+        toBoolean(
+            data.is_submitted
+        )
+    ) {
+
+        return true;
+
+    }
+
+
+    if (
+        toBoolean(
+            data.isSubmitted
+        )
+    ) {
+
+        return true;
+
+    }
+
+
+    if (
+        toBoolean(
+            data.sudah_presensi
+        )
+    ) {
+
+        return true;
+
+    }
+
+
+    if (
+        toBoolean(
+            data.sudahPresensi
+        )
+    ) {
+
+        return true;
+
+    }
+
+
+    if (
+        toBoolean(
+            data.selesai
+        )
+    ) {
+
+        return true;
+
+    }
+
+
+    if (
+        toBoolean(
+            data.submitted
+        )
+    ) {
+
+        return true;
+
+    }
+
+
+    /*
+     * Fallback:
+     * kalau seluruh siswa sudah terisi.
+     */
+
+    if (
+        jumlahSiswa > 0 &&
+        jumlahTerisi >= jumlahSiswa
+    ) {
+
+        return true;
+
+    }
+
+
+    return false;
+
+}
+
+
+/* =========================================================
+   AMBIL DATA SATU KELAS
+========================================================= */
+
+async function ambilDataKelas(
+    kelas,
+    tanggal
+) {
+
+    /*
+     * PENTING:
+     *
+     * TIDAK LAGI memanggil:
+     *
+     * get_siswa
+     *
+     * karena response get_siswa saat ini
+     * hanya mengembalikan informasi service.
+     *
+     * Semua data monitoring sudah tersedia
+     * dari cek_presensi.
+     */
+
+    const responsePresensi =
+        await getAPI(
+            "cek_presensi",
+            kelas,
+            tanggal
+        );
+
+
+    console.log(
+        `========== DEBUG KELAS ${kelas} ==========`
+    );
+
+
+    console.log(
+        `RESPONSE PRESENSI KELAS ${kelas}:`,
+        responsePresensi
+    );
+
+
+    console.log(
+        `RESPONSE JSON PRESENSI KELAS ${kelas}:`,
+        JSON.stringify(
+            responsePresensi,
+            null,
+            2
+        )
+    );
+
+
+    console.log(
+        `=========================================`
+    );
+
+
+    /*
+     * Ambil object data.
+     */
+
+    const presensiData =
+        unwrapAPI(
+            responsePresensi
+        );
+
+
+    /*
+     * Ambil detail siswa.
+     */
+
+    const detail =
+        ambilDetailPresensi(
+            responsePresensi
+        );
+
+
+    /*
+     * Jumlah siswa.
+     */
+
+    const jumlahSiswa =
+        ambilJumlahSiswa(
+            presensiData,
+            detail
+        );
+
+
+    /*
+     * Jumlah siswa yang sudah memiliki
+     * status kehadiran.
+     */
+
+    const jumlahTerisi =
+        ambilJumlahTerisi(
+            presensiData,
+            detail
+        );
+
+
+    /*
+     * Status selesai.
+     */
+
+    const sudah =
+        cekSudahPresensi(
+            presensiData,
+            jumlahSiswa,
+            jumlahTerisi
+        );
+
+
+    /*
+     * Data final kelas.
+     */
+
+    const hasil = {
+
+        kelas:
+            String(
+                presensiData.kelas ??
+                kelas
+            ),
+
+        sudah,
+
+        jumlahSiswa,
+
+        jumlahTerisi,
+
+        belum:
+            Math.max(
+                jumlahSiswa -
+                jumlahTerisi,
+                0
+            ),
+
+        adaData:
+            toBoolean(
+                presensiData.adaData
+            ),
+
+        is_submitted:
+            toBoolean(
+                presensiData.is_submitted
+            ),
+
+        detail,
+
+        raw:
+            presensiData
+
+    };
+
+
+    console.log(
+        `HASIL MONITORING KELAS ${kelas}:`,
+        hasil
+    );
+
+
+    return hasil;
+
+}
+
+
+/* =========================================================
+   RENDER KELAS BELUM PRESENSI
+========================================================= */
+
+function renderKelasBelum(
+    dataKelas
+) {
+
+    const container =
+        document.getElementById(
+            "daftarKelasBelum"
+        );
+
+
+    if (!container) {
+
+        console.error(
+            "Element #daftarKelasBelum tidak ditemukan."
+        );
+
+        return;
+
+    }
+
+
+    /*
+     * Semua kelas selesai.
+     */
+
+    if (
+        dataKelas.length === 0
+    ) {
+
+        container.innerHTML =
+            `
+            <div
+                class="
+                    col-span-full
+                    empty-box
+                    flex
+                    flex-col
+                    items-center
+                    justify-center
+                    text-center
+                    rounded-2xl
+                    bg-emerald-50
+                    border
+                    border-emerald-100
+                    p-6
+                "
+            >
+
+                <div
+                    class="
+                        w-14
+                        h-14
+                        rounded-full
+                        bg-emerald-100
+                        text-emerald-600
+                        flex
+                        items-center
+                        justify-center
+                        mb-4
+                    "
+                >
+
+                    <i
+                        class="
+                            fa-solid
+                            fa-circle-check
+                            text-2xl
+                        "
+                    ></i>
+
+                </div>
+
+
+                <p
+                    class="
+                        text-base
+                        font-extrabold
+                        text-emerald-700
+                    "
+                >
+                    Semua kelas sudah presensi
+                </p>
+
+
+                <p
+                    class="
+                        text-sm
+                        text-emerald-600
+                        mt-1
+                    "
+                >
+                    Tidak ada kelas yang tertinggal hari ini.
+                </p>
+
+            </div>
+            `;
+
+        return;
+
+    }
+
+
+    /*
+     * Render kelas yang belum selesai.
+     */
+
+    container.innerHTML =
+        dataKelas
+            .map(
+                item => {
+
+                    const kelas =
+                        String(
+                            item.kelas
+                        );
+
+
+                    const config =
+                        DATA_KELAS[
+                            Number(kelas)
+                        ] || {};
+
+
+                    const jumlahSiswa =
+                        Number(
+                            item.jumlahSiswa || 0
+                        );
+
+
+                    const jumlahTerisi =
+                        Number(
+                            item.jumlahTerisi || 0
+                        );
+
+
+                    const belum =
+                        Math.max(
+                            jumlahSiswa -
+                            jumlahTerisi,
+                            0
+                        );
+
+
+                    return `
+                        <div
+                            class="
+                                rounded-2xl
+                                border
+                                border-red-100
+                                bg-red-50
+                                p-5
+                            "
+                        >
+
+                            <div
+                                class="
+                                    flex
+                                    items-start
+                                    justify-between
+                                    gap-3
+                                "
+                            >
+
+                                <div>
+
+                                    <div
+                                        class="
+                                            inline-flex
+                                            items-center
+                                            gap-2
+                                            px-3
+                                            py-1.5
+                                            rounded-lg
+                                            bg-white
+                                            border
+                                            border-red-100
+                                            text-red-600
+                                            text-xs
+                                            font-extrabold
+                                        "
+                                    >
+
+                                        <i
+                                            class="
+                                                fa-solid
+                                                fa-school
+                                            "
+                                        ></i>
+
+                                        Kelas
+                                        ${escapeHTML(kelas)}
+
+                                    </div>
+
+
+                                    <h4
+                                        class="
+                                            mt-3
+                                            text-base
+                                            font-extrabold
+                                            text-slate-800
+                                        "
+                                    >
+                                        ${escapeHTML(
+                                            config.nama ||
+                                            `Kelas ${kelas}`
+                                        )}
+                                    </h4>
+
+                                </div>
+
+
+                                <div
+                                    class="
+                                        w-10
+                                        h-10
+                                        rounded-xl
+                                        bg-red-100
+                                        text-red-600
+                                        flex
+                                        items-center
+                                        justify-center
+                                    "
+                                >
+
+                                    <i
+                                        class="
+                                            fa-solid
+                                            fa-clock
+                                        "
+                                    ></i>
+
+                                </div>
+
+                            </div>
+
+
+                            <div
+                                class="
+                                    grid
+                                    grid-cols-3
+                                    gap-2
+                                    mt-5
+                                "
+                            >
+
+                                <div
+                                    class="
+                                        bg-white
+                                        rounded-xl
+                                        p-3
+                                        border
+                                        border-slate-100
+                                    "
+                                >
+
+                                    <p
+                                        class="
+                                            text-[10px]
+                                            uppercase
+                                            font-bold
+                                            text-slate-400
+                                        "
+                                    >
+                                        Siswa
+                                    </p>
+
+                                    <p
+                                        class="
+                                            text-lg
+                                            font-extrabold
+                                            text-slate-800
+                                            mt-1
+                                        "
+                                    >
+                                        ${jumlahSiswa}
+                                    </p>
+
+                                </div>
+
+
+                                <div
+                                    class="
+                                        bg-white
+                                        rounded-xl
+                                        p-3
+                                        border
+                                        border-slate-100
+                                    "
+                                >
+
+                                    <p
+                                        class="
+                                            text-[10px]
+                                            uppercase
+                                            font-bold
+                                            text-slate-400
+                                        "
+                                    >
+                                        Terisi
+                                    </p>
+
+                                    <p
+                                        class="
+                                            text-lg
+                                            font-extrabold
+                                            text-emerald-600
+                                            mt-1
+                                        "
+                                    >
+                                        ${jumlahTerisi}
+                                    </p>
+
+                                </div>
+
+
+                                <div
+                                    class="
+                                        bg-white
+                                        rounded-xl
+                                        p-3
+                                        border
+                                        border-red-100
+                                    "
+                                >
+
+                                    <p
+                                        class="
+                                            text-[10px]
+                                            uppercase
+                                            font-bold
+                                            text-red-400
+                                        "
+                                    >
+                                        Kurang
+                                    </p>
+
+                                    <p
+                                        class="
+                                            text-lg
+                                            font-extrabold
+                                            text-red-600
+                                            mt-1
+                                        "
+                                    >
+                                        ${belum}
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <a
+                                href="${escapeHTML(
+                                    config.url ||
+                                    `absensiKelas${kelas}.html`
+                                )}"
+                                class="
+                                    mt-4
+                                    flex
+                                    items-center
+                                    justify-center
+                                    gap-2
+                                    w-full
+                                    px-4
+                                    py-2.5
+                                    rounded-xl
+                                    bg-white
+                                    border
+                                    border-red-200
+                                    text-red-600
+                                    text-xs
+                                    font-bold
+                                    hover:bg-red-100
+                                    transition
+                                "
+                            >
+
+                                Buka Kelas
+
+                                <i
+                                    class="
+                                        fa-solid
+                                        fa-arrow-right
+                                    "
+                                ></i>
+
+                            </a>
+
+                        </div>
+                    `;
+
+                }
+            )
+            .join("");
+
+}
+
+
+/* =========================================================
+   RENDER SISWA TIDAK MASUK
+========================================================= */
+
+function renderSiswaTidakMasuk(
+    data
+) {
+
+    const tbody =
+        document.getElementById(
+            "tabelSiswaTidakMasuk"
+        );
+
+
+    if (!tbody) {
+
+        console.error(
+            "Element #tabelSiswaTidakMasuk tidak ditemukan."
+        );
+
+        return;
+
+    }
+
+
+    const jumlah =
+        document.getElementById(
+            "jumlahSiswaTidakMasuk"
+        );
+
+
+    if (jumlah) {
+
+        jumlah.textContent =
+            data.length;
+
+    }
+
+
+    /*
+     * Tidak ada siswa S/I/A.
+     */
+
+    if (
+        data.length === 0
+    ) {
+
+        tbody.innerHTML =
+            `
+            <tr>
+
+                <td
+                    colspan="4"
+                    class="
+                        p-10
+                        text-center
+                    "
+                >
+
+                    <div
+                        class="
+                            flex
+                            flex-col
+                            items-center
+                            justify-center
+                        "
+                    >
+
+                        <div
+                            class="
+                                w-14
+                                h-14
+                                rounded-full
+                                bg-emerald-100
+                                text-emerald-600
+                                flex
+                                items-center
+                                justify-center
+                                mb-4
+                            "
+                        >
+
+                            <i
+                                class="
+                                    fa-solid
+                                    fa-user-check
+                                    text-2xl
+                                "
+                            ></i>
+
+                        </div>
+
+
+                        <p
+                            class="
+                                text-base
+                                font-extrabold
+                                text-slate-700
+                            "
+                        >
+                            Semua siswa hadir
+                        </p>
+
+
+                        <p
+                            class="
+                                text-sm
+                                text-slate-400
+                                mt-1
+                            "
+                        >
+                            Belum ada siswa dengan status S, I, atau A.
+                        </p>
+
+                    </div>
+
+                </td>
+
+            </tr>
+            `;
+
+        return;
+
+    }
+
+
+    /*
+     * Render siswa.
+     */
+
+    tbody.innerHTML =
+        data
+            .map(
+                item => {
+
+                    const kelas =
+                        item.kelas ||
+                        "-";
+
+
+                    const nama =
+                        item.nama ||
+                        "-";
+
+
+                    const status =
+                        item.status ||
+                        "-";
+
+
+                    const keterangan =
+                        item.keterangan ||
+                        "-";
+
+
+                    return `
+                        <tr
+                            class="
+                                table-row
+                                border-b
+                                border-slate-100
+                            "
+                        >
+
+                            <td
+                                class="
+                                    px-4
+                                    py-4
+                                    text-sm
+                                    text-slate-500
+                                    font-medium
+                                "
+                            >
+
+                                <span
+                                    class="
+                                        inline-flex
+                                        items-center
+                                        justify-center
+                                        min-w-[40px]
+                                        px-2.5
+                                        py-1.5
+                                        rounded-lg
+                                        bg-slate-100
+                                        text-slate-700
+                                        text-xs
+                                        font-extrabold
+                                    "
+                                >
+                                    Kelas ${escapeHTML(kelas)}
+                                </span>
+
+                            </td>
+
+
+                            <td
+                                class="
+                                    px-4
+                                    py-4
+                                    font-semibold
+                                    text-slate-800
+                                "
+                            >
+                                ${escapeHTML(nama)}
+                            </td>
+
+
+                            <td
+                                class="
+                                    px-4
+                                    py-4
+                                "
+                            >
+                                ${badgeStatus(status)}
+                            </td>
+
+
+                            <td
+                                class="
+                                    px-4
+                                    py-4
+                                    text-sm
+                                    text-slate-500
+                                    max-w-xs
+                                "
+                            >
+                                ${escapeHTML(keterangan)}
+                            </td>
+
+                        </tr>
+                    `;
+
+                }
+            )
+            .join("");
+
+}
+
+
+/* =========================================================
+   CEK KELAS HARI INI
+========================================================= */
+
+async function cekKelasHariIni(
+    kelas,
+    tanggal
+) {
+
+    return await ambilDataKelas(
+        kelas,
+        tanggal
+    );
+
+}
+
+
+/* =========================================================
+   MUAT INFORMASI UMUM
+========================================================= */
+
+async function loadInformasi(
+    tanggal
+) {
+
+    try {
+
+        /*
+         * Menggunakan cek_presensi kelas 1
+         * karena response sudah membawa:
+         *
+         * tahun_ajaran
+         * semester
+         * bulan
+         */
+
+        const response =
+            await getAPI(
+                "cek_presensi",
+                1,
+                tanggal
+            );
+
+
+        const data =
+            unwrapAPI(
+                response
+            );
+
+
+        tampilkanInformasiAPI(
+            data
+        );
+
+
+    }
+
+    catch (error) {
+
+        console.warn(
+            "Informasi umum gagal dimuat:",
+            error
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   MUAT MONITORING UTAMA
+========================================================= */
+
+async function muatMonitoring() {
+
+    const container =
+        document.getElementById(
+            "daftarKelasBelum"
+        );
+
+
+    const tbody =
+        document.getElementById(
+            "tabelSiswaTidakMasuk"
+        );
+
+
+    const statusPengecekan =
+        document.getElementById(
+            "statusPengecekan"
+        );
+
+
+    const jumlahBelum =
+        document.getElementById(
+            "jumlahKelasBelum"
+        );
+
+
+    const jumlahSudah =
+        document.getElementById(
+            "jumlahKelasSudah"
+        );
+
+
+    const jumlahTidakMasuk =
+        document.getElementById(
+            "jumlahSiswaTidakMasuk"
+        );
+
+
+    /*
+     * LOADING
+     */
+
+    if (statusPengecekan) {
+
+        statusPengecekan.textContent =
+            "Memeriksa...";
+
+    }
+
+
+    if (jumlahBelum) {
+
+        jumlahBelum.textContent =
+            "—";
+
+    }
+
+
+    if (jumlahSudah) {
+
+        jumlahSudah.textContent =
+            "—";
+
+    }
+
+
+    if (jumlahTidakMasuk) {
+
+        jumlahTidakMasuk.textContent =
+            "—";
+
+    }
+
+
+    if (container) {
+
+        container.innerHTML =
+            `
+            <div
+                class="
+                    col-span-full
+                    empty-box
+                    flex
+                    flex-col
+                    items-center
+                    justify-center
+                    text-center
+                    rounded-2xl
+                    bg-slate-50
+                    border
+                    border-slate-100
+                    p-10
+                "
+            >
+
+                <i
+                    class="
+                        fa-solid
+                        fa-spinner
+                        fa-spin
+                        text-2xl
+                        text-slate-400
+                        mb-3
+                    "
+                ></i>
+
+                <p
+                    class="
+                        text-sm
+                        text-slate-500
+                    "
+                >
+                    Memeriksa presensi kelas 1–6...
+                </p>
+
+            </div>
+            `;
+
+    }
+
+
+    if (tbody) {
+
+        tbody.innerHTML =
+            `
+            <tr>
+
+                <td
+                    colspan="4"
+                    class="
+                        p-10
+                        text-center
+                        text-slate-400
+                    "
+                >
+
+                    <i
+                        class="
+                            fa-solid
+                            fa-spinner
+                            fa-spin
+                            mr-2
+                        "
+                    ></i>
+
+                    Mengambil data siswa...
+
+                </td>
+
+            </tr>
+            `;
+
+    }
+
+
+    try {
+
+        console.log(
+            "===================================="
+        );
+
+        console.log(
+            "MONITORING PRESENSI HARIAN"
+        );
+
+
+        const tanggal =
+            getTanggalHariIni();
+
+
+        console.log(
+            "TANGGAL:",
+            tanggal
+        );
+
+
+        /*
+         * Informasi umum.
+         */
+
+        await loadInformasi(
+            tanggal
+        );
+
+
+        /*
+         * Cek kelas 1–6.
+         *
+         * Sekarang masing-masing kelas
+         * HANYA memanggil cek_presensi.
+         */
+
+        const hasil =
+            await Promise.allSettled(
+
+                [1, 2, 3, 4, 5, 6]
+                    .map(
+                        kelas =>
+                            cekKelasHariIni(
+                                kelas,
+                                tanggal
+                            )
+                    )
+
+            );
+
+
+        const semuaDataKelas = [];
+
+        const kelasBelum = [];
+
+        const kelasSudah = [];
+
+        let jumlahError = 0;
+
+
+        /*
+         * Proses hasil.
+         */
+
+        hasil.forEach(
+            (result, index) => {
+
+                const kelas =
+                    index + 1;
+
+
+                if (
+                    result.status ===
+                    "fulfilled"
+                ) {
+
+                    const data =
+                        result.value;
+
+
+                    semuaDataKelas.push(
+                        data
+                    );
+
+
+                    if (
+                        data.sudah
+                    ) {
+
+                        kelasSudah.push(
+                            data
+                        );
+
+                    }
+
+                    else {
+
+                        kelasBelum.push(
+                            data
+                        );
+
+                    }
+
+                }
+
+                else {
+
+                    console.error(
+                        `Gagal mengambil data kelas ${kelas}:`,
+                        result.reason
+                    );
+
+
+                    jumlahError++;
+
+
+                    /*
+                     * Kelas error jangan dianggap
+                     * sudah presensi.
+                     */
+
+                    kelasBelum.push({
+
+                        kelas:
+                            String(kelas),
+
+                        sudah:
+                            false,
+
+                        jumlahSiswa:
+                            0,
+
+                        jumlahTerisi:
+                            0,
+
+                        belum:
+                            0,
+
+                        detail:
+                            [],
+
+                        error:
+                            true
+
+                    });
+
+                }
+
+            }
+        );
+
+
+        /*
+         * Update jumlah kelas.
+         */
+
+        if (jumlahBelum) {
+
+            jumlahBelum.textContent =
+                kelasBelum.length;
+
+        }
+
+
+        if (jumlahSudah) {
+
+            jumlahSudah.textContent =
+                kelasSudah.length;
+
+        }
+
+
+        /*
+         * Render kelas yang belum.
+         */
+
+        renderKelasBelum(
+            kelasBelum
+        );
+
+
+        /*
+         * =====================================================
+         * KUMPULKAN SISWA TIDAK MASUK
+         * =====================================================
+         */
+
+        const siswaTidakMasuk = [];
+
+
+        semuaDataKelas.forEach(
+            dataKelas => {
+
+                const kelas =
+                    dataKelas.kelas;
+
+
+                const detail =
+                    Array.isArray(
+                        dataKelas.detail
+                    )
+                        ?
+                        dataKelas.detail
+                        :
+                        [];
+
+
+                detail.forEach(
+                    siswa => {
+
+                        if (!siswa) {
+
+                            return;
+
+                        }
+
+
+                        /*
+                         * Ambil status.
+                         */
+
+                        const status =
+                            String(
+                                siswa.status ??
+                                siswa.kehadiran ??
+                                siswa.kode ??
+                                siswa.keteranganStatus ??
+                                ""
+                            )
+                            .trim()
+                            .toUpperCase();
+
+
+                        /*
+                         * Hanya S / I / A.
+                         */
+
+                        const tidakMasuk =
+
+                            status === "S" ||
+                            status === "SAKIT" ||
+
+                            status === "I" ||
+                            status === "IZIN" ||
+
+                            status === "A" ||
+                            status === "ALPHA";
+
+
+                        if (!tidakMasuk) {
+
+                            return;
+
+                        }
+
+
+                        siswaTidakMasuk.push({
+
+                            kelas,
+
+                            noAbsen:
+                                siswa.noAbsen ??
+                                siswa.no_absen ??
+                                siswa.nomorAbsen ??
+                                siswa.nomor_absen ??
+                                siswa.absen ??
+                                "",
+
+                            nama:
+                                siswa.nama ??
+                                siswa.namaSiswa ??
+                                siswa.nama_siswa ??
+                                "-",
+
+                            status,
+
+                            keterangan:
+                                siswa.keterangan ??
+                                siswa.alasan ??
+                                siswa.catatan ??
+                                ""
+
+                        });
+
+                    }
+                );
+
+            }
+        );
+
+
+        /*
+         * Urutkan berdasarkan kelas
+         * kemudian nomor absen.
+         */
+
+        siswaTidakMasuk.sort(
+            (a, b) => {
+
+                const kelasA =
+                    Number(
+                        a.kelas || 0
+                    );
+
+
+                const kelasB =
+                    Number(
+                        b.kelas || 0
+                    );
+
+
+                if (
+                    kelasA !== kelasB
+                ) {
+
+                    return (
+                        kelasA -
+                        kelasB
+                    );
+
+                }
+
+
+                return (
+                    Number(
+                        a.noAbsen || 9999
+                    ) -
+                    Number(
+                        b.noAbsen || 9999
+                    )
+                );
+
+            }
+        );
+
+
+        /*
+         * Render siswa tidak masuk.
+         */
+
+        renderSiswaTidakMasuk(
+            siswaTidakMasuk
+        );
+
+
+        /*
+         * Status monitoring.
+         */
+
+        if (statusPengecekan) {
+
+            if (
+                jumlahError > 0
+            ) {
+
+                statusPengecekan.textContent =
+                    `${jumlahError} kelas gagal diperiksa`;
+
+            }
+
+            else {
+
+                statusPengecekan.textContent =
+                    "Diperbarui";
+
+            }
+
+        }
+
+
+        /*
+         * DEBUG
+         */
+
+        console.log(
+            "===================================="
+        );
+
+
+        console.log(
+            "KELAS SUDAH:",
+            kelasSudah
+        );
+
+
+        console.log(
+            "KELAS BELUM:",
+            kelasBelum
+        );
+
+
+        console.log(
+            "SISWA TIDAK MASUK:",
+            siswaTidakMasuk
+        );
+
+
+        console.log(
+            "TOTAL KELAS SUDAH:",
+            kelasSudah.length
+        );
+
+
+        console.log(
+            "TOTAL KELAS BELUM:",
+            kelasBelum.length
+        );
+
+
+        console.log(
+            "TOTAL SISWA TIDAK MASUK:",
+            siswaTidakMasuk.length
+        );
+
+
+        console.log(
+            "===================================="
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "GAGAL MONITORING:",
+            error
+        );
+
+
+        if (jumlahBelum) {
+
+            jumlahBelum.textContent =
+                "—";
+
+        }
+
+
+        if (jumlahSudah) {
+
+            jumlahSudah.textContent =
+                "—";
+
+        }
+
+
+        if (jumlahTidakMasuk) {
+
+            jumlahTidakMasuk.textContent =
+                "—";
+
+        }
+
+
+        if (statusPengecekan) {
+
+            statusPengecekan.textContent =
+                "Gagal memuat";
+
+        }
+
+
+        if (container) {
+
+            container.innerHTML =
+                `
+                <div
+                    class="
+                        col-span-full
+                        p-6
+                        rounded-2xl
+                        bg-red-50
+                        border
+                        border-red-100
+                        text-center
+                    "
+                >
+
+                    <i
+                        class="
+                            fa-solid
+                            fa-circle-xmark
+                            text-red-500
+                            text-2xl
+                            mb-3
+                        "
+                    ></i>
+
+
+                    <p
+                        class="
+                            text-sm
+                            font-bold
+                            text-red-700
+                        "
+                    >
+                        Gagal memuat monitoring presensi.
+                    </p>
+
+
+                    <p
+                        class="
+                            text-xs
+                            text-red-500
+                            mt-2
+                        "
+                    >
+                        ${escapeHTML(
+                            error.message
+                        )}
+                    </p>
+
+                </div>
+                `;
+
+        }
+
+
+        if (tbody) {
+
+            tbody.innerHTML =
+                `
+                <tr>
+
+                    <td
+                        colspan="4"
+                        class="
+                            p-10
+                            text-center
+                            text-red-500
+                        "
+                    >
+
+                        <i
+                            class="
+                                fa-solid
+                                fa-circle-xmark
+                                mr-2
+                            "
+                        ></i>
+
+                        Gagal mengambil data siswa.
+
+                    </td>
+
+                </tr>
+                `;
+
+        }
+
+    }
+
+}
+
+
+/* =========================================================
+   AUTO REFRESH
+========================================================= */
+
+let monitoringInterval = null;
+
+
+function mulaiAutoRefresh() {
+
+    /*
+     * Hindari interval ganda.
+     */
+
+    if (
+        monitoringInterval
+    ) {
+
+        clearInterval(
+            monitoringInterval
+        );
+
+    }
+
+
+    /*
+     * Refresh setiap 60 detik.
+     */
+
+    monitoringInterval =
+        setInterval(
+            () => {
+
+                console.log(
+                    "Auto refresh monitoring..."
+                );
+
+
+                muatMonitoring();
+
+            },
+            60000
+        );
+
+}
+
+
+/* =========================================================
+   START
+========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    async () => {
+
+        console.log(
+            "===================================="
+        );
+
+        console.log(
+            "PORTAL PRESENSI DIMUAT"
+        );
+
+        console.log(
+            "===================================="
+        );
+
+
+        await muatMonitoring();
+
+
+        mulaiAutoRefresh();
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

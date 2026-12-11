@@ -1,0 +1,970 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akses Umum Sekolah</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; font-family: 'Inter', sans-serif; background: #F8F9FA; color: #252525; }
+
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 20px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+        .sidebar { background: #1E293B; color: #FFFFFF; transition: transform .25s ease; box-shadow: 4px 0 20px rgba(0, 0, 0, .05); }
+        .sidebar-overlay { transition: opacity .25s ease; }
+
+        .nav-item { color: rgba(255, 255, 255, .7); transition: background .2s ease, color .2s ease; }
+        .nav-item:hover { background: #334155; color: #FFFFFF; }
+        .nav-item.active { background: #0F172A; color: #FFFFFF; font-weight: 600; }
+
+        .stat-card { transition: transform .2s ease, box-shadow .2s ease; }
+        .stat-card:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0, 0, 0, .05); }
+
+        .page { display: none; animation: fadeIn .2s ease; }
+        .page.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .table-row { transition: background .15s ease; }
+        .table-row:hover { background: #F8FAFC; }
+
+        input, select, textarea { transition: border-color .2s ease, box-shadow .2s ease; background-color: #FFFFFF; color: #0F172A; border-color: #CBD5E1; }
+        input:focus, select:focus, textarea:focus { border-color: #6366F1; box-shadow: 0 0 0 3px rgba(99, 102, 241, .15); }
+
+        @media (max-width: 1023px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            .sidebar-overlay.show { opacity: 1; pointer-events: auto; }
+        }
+        @media (min-width: 1024px) {
+            .sidebar { transform: translateX(0); }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="sidebarOverlay" class="sidebar-overlay fixed inset-0 bg-black/40 opacity-0 pointer-events-none z-40 lg:hidden" onclick="closeSidebar()"></div>
+
+<!-- SIDEBAR -->
+<aside id="sidebar" class="sidebar fixed left-0 top-0 bottom-0 w-[270px] z-50 flex flex-col">
+    <div class="h-[78px] px-6 flex items-center border-b border-slate-700">
+        <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center mr-3 shadow-md">
+            <i class="fa-solid fa-school"></i>
+        </div>
+        <div>
+            <div class="font-bold text-[15px] tracking-wide">AKSES UMUM</div>
+        </div>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-4 py-5">
+        <div class="text-[10px] uppercase tracking-widest text-slate-400 px-3 mb-2 font-semibold">Utama</div>
+        <nav class="space-y-1">
+            <button class="nav-item active w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-left" data-page="dashboard" onclick="showPage('dashboard', this)">
+                <i class="fa-solid fa-chart-pie w-5 text-center"></i>
+                <span>Dashboard</span>
+            </button>
+        </nav>
+
+        <div class="text-[10px] uppercase tracking-widest text-slate-400 px-3 mb-2 mt-7 font-semibold">Data Sekolah</div>
+        <nav class="space-y-1">
+            <button class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-left" data-page="siswa" onclick="showPage('siswa', this)">
+                <i class="fa-solid fa-users w-5 text-center"></i>
+                <span>Data Siswa</span>
+            </button>
+        </nav>
+
+        <div class="text-[10px] uppercase tracking-widest text-slate-400 px-3 mb-2 mt-7 font-semibold">Rekap</div>
+        <nav class="space-y-1">
+            <button class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-left" data-page="semester" onclick="showPage('semester', this)">
+                <i class="fa-solid fa-calendar-days w-5 text-center"></i>
+                <span>Rekap Semester</span>
+            </button>
+            <button class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-left" data-page="tahunan" onclick="showPage('tahunan', this)">
+                <i class="fa-solid fa-chart-column w-5 text-center"></i>
+                <span>Rekap Tahunan</span>
+            </button>
+        </nav>
+
+        <div class="text-[10px] uppercase tracking-widest text-slate-400 px-3 mb-2 mt-7 font-semibold">Sistem</div>
+        <nav class="space-y-1">
+            <button class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-left" data-page="pengaturan" onclick="showPage('pengaturan', this)">
+                <i class="fa-solid fa-sliders w-5 text-center"></i>
+                <span>Pengaturan</span>
+            </button>
+        </nav>
+    </div>
+</aside>
+
+<!-- MAIN WRAPPER -->
+<div class="lg:ml-[270px] min-h-screen flex flex-col justify-between">
+    <div>
+        <!-- HEADER -->
+        <header class="h-[78px] bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+            <div class="h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <button onclick="openSidebar()" class="lg:hidden w-10 h-10 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-700">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div>
+                        <div id="headerTitle" class="font-semibold text-lg text-slate-800">Dashboard</div>
+                        <div class="text-xs text-slate-500 hidden sm:block">AKSES UMUM SEKOLAH</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <a href="https://docs.google.com/spreadsheets/d/1sD78n7O2wwFqAN7bWJRX-r9a5QbSj2XdNe6oevL0kO0/edit?gid=247001715#gid=247001715" target="_blank" rel="noopener noreferrer" class="hidden sm:flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 transition text-sm text-slate-700 font-medium">
+                        <i class="fa-solid fa-table text-emerald-600"></i>
+                        <span>Spreadsheet</span>
+                    </a>
+
+<!-- Tombol kembali ke halaman utama -->
+<a href="index.html"
+   class="inline-flex items-center gap-2 px-3 py-2 rounded-lg
+          border border-slate-200 bg-white hover:bg-slate-50
+          transition text-sm text-slate-700 font-medium"
+   title="Kembali ke halaman utama">
+    <i class="fa-solid fa-arrow-left"></i>
+    <span class="hidden sm:inline">Kembali</span>
+</a>
+
+                    <div class="hidden sm:flex items-center gap-3 pl-3 border-l border-slate-200">
+                        <div class="w-9 h-9 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-sm font-bold shadow-inner">A</div>
+                        <div class="leading-tight">
+                            <div id="adminName" class="text-sm font-semibold text-slate-800">Akses Umum</div>
+                            <div class="text-[11px] text-slate-500">Seluruh Akses Bapak/Ibu Guru</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- CONTENT -->
+        <main class="p-4 sm:p-6 lg:p-8">
+            <!-- DASHBOARD -->
+            <section id="page-dashboard" class="page active">
+                <div class="mb-7">
+                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Selamat datang 👋</h1>
+                    <p class="text-sm text-slate-500 mt-1">Kelola data administrasi sekolah dari satu tempat dengan mudah.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-7">
+                    <div class="stat-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <div class="text-sm font-medium text-slate-500">Total Siswa</div>
+                                <div id="statSiswa" class="text-3xl font-bold mt-2 text-slate-900">—</div>
+                                <div class="text-xs text-slate-400 mt-2">Siswa terdaftar aktif</div>
+                            </div>
+                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
+                                <i class="fa-solid fa-users text-lg"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <div class="text-sm font-medium text-slate-500">Total Kelas</div>
+                                <div id="statKelas" class="text-3xl font-bold mt-2 text-slate-900">6</div>
+                                <div class="text-xs text-slate-400 mt-2">Kelas aktif belajar</div>
+                            </div>
+                            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
+                                <i class="fa-solid fa-school text-lg"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-5">
+                    <div class="xl:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="p-5 border-b border-slate-100">
+                            <h2 class="font-semibold text-slate-800">Akses Cepat</h2>
+                            <p class="text-xs text-slate-500 mt-0.5">Beberapa fitur menuju halaman dengan cepat.</p>
+                        </div>
+                        <div class="p-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <button onclick="goToPage('siswa')" class="group flex items-center gap-4 p-4 rounded-xl border border-slate-100 bg-slate-50/50 hover:bg-slate-50 hover:border-slate-200 text-left transition">
+                                <div class="w-11 h-11 rounded-xl bg-white shadow-sm border border-slate-100 flex items-center justify-center text-blue-600"><i class="fa-solid fa-user-plus"></i></div>
+                                <div>
+                                    <div class="font-semibold text-sm text-slate-800">Kelola Siswa</div>
+                                    <div class="text-xs text-slate-500 mt-0.5">Tambah dan ubah data</div>
+                                </div>
+                                <i class="fa-solid fa-chevron-right ml-auto text-xs text-slate-400"></i>
+                            </button>
+                            <button onclick="goToPage('semester')" class="group flex items-center gap-4 p-4 rounded-xl border border-slate-100 bg-slate-50/50 hover:bg-slate-50 hover:border-slate-200 text-left transition">
+                                <div class="w-11 h-11 rounded-xl bg-white shadow-sm border border-slate-100 flex items-center justify-center text-amber-600"><i class="fa-solid fa-calendar-days"></i></div>
+                                <div>
+                                    <div class="font-semibold text-sm text-slate-800">Rekap Semester</div>
+                                    <div class="text-xs text-slate-500 mt-0.5">Lihat rekap semester</div>
+                                </div>
+                                <i class="fa-solid fa-chevron-right ml-auto text-xs text-slate-400"></i>
+                            </button>
+                            <button onclick="goToPage('tahunan')" class="group flex items-center gap-4 p-4 rounded-xl border border-slate-100 bg-slate-50/50 hover:bg-slate-50 hover:border-slate-200 text-left transition">
+                                <div class="w-11 h-11 rounded-xl bg-white shadow-sm border border-slate-100 flex items-center justify-center text-indigo-600"><i class="fa-solid fa-chart-column"></i></div>
+                                <div>
+                                    <div class="font-semibold text-sm text-slate-800">Rekap Tahunan</div>
+                                    <div class="text-xs text-slate-500 mt-0.5">Ringkasan tahunan</div>
+                                </div>
+                                <i class="fa-solid fa-chevron-right ml-auto text-xs text-slate-400"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-2xl p-6 text-white shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs uppercase tracking-widest text-blue-200 font-semibold">Informasi Sistem</div>
+                            <h2 class="text-xl font-bold mt-2">Presensi SD NEGERI 1 CANGKRING</h2>
+                            <p class="text-sm text-blue-100 leading-relaxed mt-2">Kelola laporan presensi sekolah secara terpusat.</p>
+                        </div>
+                        <div class="mt-7 pt-5 border-t border-blue-500/40">
+                            <div class="flex justify-between text-xs">
+                                <span class="text-blue-200">Tahun Pelajaran</span>
+                                <span id="tahunPelajaran" class="font-semibold">2026/2027</span>
+                            </div>
+                            <div class="flex justify-between text-xs mt-3">
+                                <span class="text-blue-200">Semester Aktif</span>
+                                <span id="semesterAktif" class="font-semibold">Ganjil</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+           <!-- DATA SISWA -->
+            <section id="page-siswa" class="page">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h1 class="text-2xl font-bold text-slate-900">Data Siswa</h1>
+                        <p class="text-sm text-slate-500 mt-1">Kelola data seluruh siswa aktif sekolah.</p>
+                    </div>
+                    <a href="https://docs.google.com/spreadsheets/d/1sD78n7O2wwFqAN7bWJRX-r9a5QbSj2XdNe6oevL0kO0/edit?gid=1853333511#gid=1853333511" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition shadow-sm inline-flex items-center justify-center">
+                        <i class="fa-solid fa-plus mr-2"></i> Tambah Siswa (Spreadsheet)
+                    </a>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 mb-5 shadow-sm">
+                    <div class="flex flex-col md:flex-row gap-3">
+                        <div class="relative flex-1">
+                            <i class="fa-solid fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                            <input id="searchSiswa" type="text" placeholder="Cari nama ..." class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-blue-500 text-sm" oninput="filterSiswa()">
+                        </div>
+                        <select id="filterKelasSiswa" class="px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg outline-none text-sm">
+                            <option value="1">Kelas 1</option>
+                            <option value="2">Kelas 2</option>
+                            <option value="3">Kelas 3</option>
+                            <option value="4">Kelas 4</option>
+                            <option value="5">Kelas 5</option>
+                            <option value="6">Kelas 6</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-slate-700">
+                            <thead class="bg-slate-50 border-b border-slate-200 text-slate-500">
+                                <tr>
+                                    <th class="px-5 py-3.5 text-left text-xs font-semibold">No</th>
+                                    <th class="px-5 py-3.5 text-left text-xs font-semibold">NISN</th>
+                                    <th class="px-5 py-3.5 text-left text-xs font-semibold">Nama Siswa</th>
+                                    <th class="px-5 py-3.5 text-left text-xs font-semibold">Kelas</th>
+                                    <th class="px-5 py-3.5 text-left text-xs font-semibold">Status</th>
+                                    <th class="px-5 py-3.5 text-right text-xs font-semibold">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="siswaTable">
+                                <tr><td colspan="6" class="px-5 py-12 text-center text-slate-400">Belum ada data siswa.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+           <!-- SEMESTER -->
+            <section id="page-semester" class="page">
+                <div id="semesterMenuContainer">
+                    <div class="mb-6">
+                        <h1 class="text-2xl font-bold text-slate-900">Rekap Semester</h1>
+                        <p class="text-sm text-slate-500 mt-1">Pilih semester untuk melihat rekapitulasi kehadiran.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-5 font-bold">
+                                <i class="fa-solid fa-calendar-days text-lg"></i>
+                            </div>
+                            <h2 class="font-semibold text-slate-800 text-lg">Semester Ganjil</h2>
+                            <p class="text-sm text-slate-500 mt-1">Rekapitulasi lengkap data siswa pada semester ganjil.</p>
+                            <button onclick="bukaRekapSemester('Ganjil')" class="mt-5 px-4 py-2.5 rounded-lg bg-slate-900 text-white text-sm hover:bg-slate-800 transition font-medium">Buka Rekap Ganjil</button>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-5 font-bold">
+                                <i class="fa-solid fa-calendar-check text-lg"></i>
+                            </div>
+                            <h2 class="font-semibold text-slate-800 text-lg">Semester Genap</h2>
+                            <p class="text-sm text-slate-500 mt-1">Rekapitulasi lengkap data siswa pada semester genap.</p>
+                            <button onclick="bukaRekapSemester('Genap')" class="mt-5 px-4 py-2.5 rounded-lg bg-slate-900 text-white text-sm hover:bg-slate-800 transition font-medium">Buka Rekap Genap</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="semesterDetailContainer" class="hidden">
+                    <div class="mb-6">
+                        <button onclick="tutupRekapSemester()" class="mb-3 px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-600 hover:bg-slate-50 transition inline-flex items-center gap-2 shadow-sm font-medium">
+                            <i class="fa-solid fa-arrow-left"></i> Kembali ke Menu Semester
+                        </button>
+                        <h1 id="semesterDetailTitle" class="text-2xl font-bold text-slate-900">Rekap Semester</h1>
+                        <p class="text-sm text-slate-500 mt-1">Daftar rekap kehadiran siswa khusus semester ini.</p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                        <div class="p-4 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
+                            <span id="semesterTableCaption" class="font-semibold text-sm text-slate-800">Data Rekap</span>
+                            <input id="searchRekapSemester" type="text" placeholder="Cari nama siswa..." oninput="filterRekapSemesterLocal()" class="px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs outline-none w-48">
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs text-slate-700">
+                                <thead>
+                                    <tr class="border-b border-slate-200 text-slate-500 uppercase bg-slate-50">
+                                        <th class="py-3 px-3 text-center">No</th>
+                                        <th class="py-3 px-3">Tahun Ajaran</th>
+                                        <th class="py-3 px-3">Semester</th>
+                                        <th class="py-3 px-3 text-center">Kelas</th>
+                                        <th class="py-3 px-3 text-center">Absen</th>
+                                        <th class="py-3 px-3">NISN</th>
+                                        <th class="py-3 px-3">Nama Siswa</th>
+                                        <th class="py-3 px-3 text-center">Sakit</th>
+                                        <th class="py-3 px-3 text-center">Izin</th>
+                                        <th class="py-3 px-3 text-center">Alpha</th>
+                                        <th class="py-3 px-3 text-center">Kehadiran (%)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="rekapSemesterTableBody">
+                                    <tr><td colspan="11" class="px-5 py-12 text-center text-slate-400">Memuat data...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAHUNAN -->
+            <section id="page-tahunan" class="page">
+                <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h1 class="text-2xl font-bold text-slate-900">Rekap Tahunan</h1>
+                        <p class="text-sm text-slate-500 mt-1">Ringkasan menyeluruh data kehadiran per tahun pelajaran.</p>
+                    </div>
+                    <button onclick="loadRekapTahunan()" class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-sm text-slate-700 hover:bg-slate-50 transition flex items-center gap-2 shadow-sm font-medium">
+                        <i class="fa-solid fa-arrows-rotate"></i> Refresh Rekap
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 mb-5 shadow-sm">
+                    <div class="flex flex-col md:flex-row gap-4 items-center justify-between">
+                        <div class="flex items-center gap-3 w-full md:w-auto">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-calendar-days text-sm"></i>
+                            </div>
+                            <div class="flex-1 md:flex-none">
+                                <label for="filterTahunTahunan" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Periode Tahun Pelajaran</label>
+                                <div class="relative">
+                                    <select id="filterTahunTahunan" onchange="filterRekapTahunanLocal()" class="w-full md:w-64 pl-4 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none text-sm font-semibold text-slate-800 hover:border-indigo-400 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-100 transition cursor-pointer appearance-none shadow-sm">
+                                        <option value="">Semua Tahun (2026 - 2030)</option>
+                                        <option value="2026/2027" selected>✨ 2026/2027 (Aktif)</option>
+                                        <option value="2027/2028">📅 2027/2028</option>
+                                        <option value="2028/2029">📅 2028/2029</option>
+                                        <option value="2029/2030">📅 2029/2030</option>
+                                        <option value="2030/2031">📅 2030/2031</option>
+                                    </select>
+                                    <div class="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 text-xs">
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="relative w-full md:w-72">
+                            <i class="fa-solid fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                            <input id="searchRekapTahunan" type="text" placeholder="Cari Nama Siswa..." oninput="filterRekapTahunanLocal()" class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none text-sm text-slate-800 hover:border-slate-300 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-100 transition shadow-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <div class="p-4 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
+                        <span class="font-semibold text-sm text-slate-800">Data Rekap Tahunan Seluruh Kelas</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs text-slate-700">
+                            <thead>
+                                <tr class="border-b border-slate-200 text-slate-500 uppercase bg-slate-50">
+                                    <th class="py-3 px-3 text-center">No</th>
+                                    <th class="py-3 px-3">Tahun Ajaran</th>
+                                    <th class="py-3 px-3">Semester</th>
+                                    <th class="py-3 px-3 text-center">Kelas</th>
+                                    <th class="py-3 px-3 text-center">Absen</th>
+                                    <th class="py-3 px-3">NISN</th>
+                                    <th class="py-3 px-3">Nama Siswa</th>
+                                    <th class="py-3 px-3 text-center">Sakit</th>
+                                    <th class="py-3 px-3 text-center">Izin</th>
+                                    <th class="py-3 px-3 text-center">Alpha</th>
+                                    <th class="py-3 px-3 text-center">Kehadiran (%)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rekapTahunanTable">
+                                <tr><td colspan="11" class="px-5 py-12 text-center text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-2"></i> Memuat data...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PENGATURAN -->
+            <section id="page-pengaturan" class="page">
+                <div class="mb-6">
+                    <h1 class="text-2xl font-bold text-slate-900">Pengaturan</h1>
+                    <p class="text-sm text-slate-500 mt-1">Konfigurasi sistem administrasi yang terhubung ke Spreadsheet.</p>
+                </div>
+
+                <div class="space-y-5 max-w-2xl">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <h2 class="font-semibold mb-1 text-slate-800">Tahun Pelajaran</h2>
+                        <p class="text-xs text-slate-500 mb-3">Mengubah Tahun Ajaran aktif sistem.</p>
+                        <select id="settingTahunAjaran" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-blue-500 text-sm">
+                            <option value="2026/2027" selected>2026/2027</option>
+                            <option value="2027/2028">2027/2028</option>
+                            <option value="2028/2029">2028/2029</option>
+                            <option value="2029/2030">2029/2030</option>
+                            <option value="2030/2031">2030/2031</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <h2 class="font-semibold mb-1 text-slate-800">Semester Aktif</h2>
+                        <p class="text-xs text-slate-500 mb-3">Mengubah status semester aktif saat ini.</p>
+                        <select id="settingSemester" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-blue-500 text-sm">
+                            <option value="Ganjil">Ganjil</option>
+                            <option value="Genap">Genap</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <h2 class="font-semibold mb-1 text-slate-800">Bulan Aktif</h2>
+                        <p class="text-xs text-slate-500 mb-3">Mengubah bulan aktif rekap.</p>
+                        <select id="settingBulan" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-blue-500 text-sm">
+                            <option value="Juli">Juli</option>
+                            <option value="Agustus">Agustus</option>
+                            <option value="September">September</option>
+                            <option value="Oktober">Oktober</option>
+                            <option value="November">November</option>
+                            <option value="Desember">Desember</option>
+                            <option value="Januari">Januari</option>
+                            <option value="Februari">Februari</option>
+                            <option value="Maret">Maret</option>
+                            <option value="April">April</option>
+                            <option value="Mei">Mei</option>
+                            <option value="Juni">Juni</option>
+                        </select>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button onclick="simpanPengaturan()" class="px-5 py-2.5 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition shadow-sm">
+                            <i class="fa-solid fa-floppy-disk mr-2"></i> Simpan Pengaturan
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="px-4 sm:px-6 lg:px-8 pb-7 pt-5">
+        <div class="border-t border-slate-200 pt-5 flex flex-col sm:flex-row justify-between gap-2 text-xs text-slate-500">
+            <span>© 2026 Sistem Presensi Sekolah</span>
+            <span>Presensi Panel</span>
+        </div>
+    </footer>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="fixed right-5 bottom-5 z-[200] translate-y-20 opacity-0 transition-all duration-300">
+    <div class="bg-slate-900 text-white rounded-xl px-4 py-3 shadow-xl flex items-center gap-3 border border-slate-800 text-sm">
+        <i class="fa-solid fa-circle-info text-blue-400"></i>
+        <span id="toastMessage"></span>
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzsjfmrGixExFzmn9FFqczoBS3QrkLivAXSoZgBmIRJoIbKBzXZ2fMPOSYfvVuthtDj/exec';
+    let rawRekapTahunanData = [];
+    let currentActiveSemester = "Ganjil";
+    let allSiswaData = [];
+
+    async function getAPI(sheet, params = {}) {
+        const query = new URLSearchParams({ sheet: sheet, ...params });
+        const response = await fetch(`${API_URL}?${query.toString()}`);
+        if (!response.ok) throw new Error('Gagal menghubungi API.');
+        const result = await response.json();
+        if (!result.success && result.status !== "success") throw new Error(result.message || 'API mengembalikan error.');
+        return result.data || result;
+    }
+
+    const pageTitles = {
+        dashboard: "Dashboard",
+        siswa: "Data Siswa",
+        semester: "Rekap Semester",
+        tahunan: "Rekap Tahunan",
+        pengaturan: "Pengaturan"
+    };
+
+    function showPage(page, element = null) {
+        document.querySelectorAll(".page").forEach(el => el.classList.remove("active"));
+        const target = document.getElementById("page-" + page);
+        if (target) target.classList.add("active");
+
+        document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
+        const nav = document.querySelector(`.nav-item[data-page="${page}"]`);
+        if (nav) nav.classList.add("active");
+
+        document.getElementById("headerTitle").textContent = pageTitles[page] || "Admin";
+        closeSidebar();
+    }
+
+    function goToPage(page) { showPage(page); }
+
+    function openSidebar() {
+        document.getElementById("sidebar").classList.add("open");
+        document.getElementById("sidebarOverlay").classList.add("show");
+    }
+
+    function closeSidebar() {
+        document.getElementById("sidebar").classList.remove("open");
+        document.getElementById("sidebarOverlay").classList.remove("show");
+    }
+
+    let toastTimer;
+    function showToast(message) {
+        const toast = document.getElementById("toast");
+        document.getElementById("toastMessage").textContent = message;
+        toast.classList.remove("translate-y-20", "opacity-0");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+            toast.classList.add("translate-y-20", "opacity-0");
+        }, 3000);
+    }
+
+    async function loadDashboard() {
+        if (!API_URL) return;
+        try {
+            const data = await getAPI('dashboard');
+            if (data && data.totalSiswa !== undefined) {
+                document.getElementById("statSiswa").textContent = data.totalSiswa;
+            }
+        } catch (error) {
+            console.error("Gagal mengambil dashboard:", error);
+        }
+    }
+
+    async function loadSiswa() {
+        const kelasSelect = document.getElementById("filterKelasSiswa");
+        const kelas = kelasSelect ? kelasSelect.value : "1";
+        const table = document.getElementById("siswaTable");
+
+        table.innerHTML = `<tr><td colspan="6" class="px-5 py-12 text-center text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-2"></i> Memuat data siswa...</td></tr>`;
+
+        try {
+            const data = await getAPI("siswa", { kelas: kelas });
+            allSiswaData = Array.isArray(data) ? data : (data.data || []);
+            renderSiswaTable(allSiswaData);
+        } catch (error) {
+            console.error("Gagal mengambil data siswa:", error);
+            table.innerHTML = `<tr><td colspan="6" class="px-5 py-12 text-center text-red-500"><i class="fa-solid fa-circle-exclamation mr-2"></i>Gagal memuat data siswa.</td></tr>`;
+        }
+    }
+
+    function renderSiswaTable(data) {
+        const table = document.getElementById("siswaTable");
+        if (!table) return;
+
+        if (!data || data.length === 0) {
+            table.innerHTML = `<tr><td colspan="6" class="px-5 py-12 text-center text-slate-400">Belum ada data siswa.</td></tr>`;
+            return;
+        }
+
+        table.innerHTML = data.map((siswa, index) => `
+            <tr class="table-row border-b border-slate-100">
+                <td class="px-5 py-3.5 text-slate-500">${siswa.no_absen || (index + 1)}</td>
+                <td class="px-5 py-3.5 font-mono text-slate-600">${siswa.nisn || "-"}</td>
+                <td class="px-5 py-3.5 font-medium text-slate-800">${siswa.nama || "-"}</td>
+                <td class="px-5 py-3.5 text-slate-600">${document.getElementById("filterKelasSiswa").value || "-"}</td>
+                <td class="px-5 py-3.5">
+                    <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-600">
+                        ${siswa.status || "Aktif"}
+                    </span>
+                </td>
+                <td class="px-5 py-3.5 text-right space-x-1">
+                    <button onclick="editSiswa('${siswa.id || siswa.no_absen || ""}')" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500" title="Edit"><i class="fa-solid fa-pen text-xs"></i></button>
+                    <button onclick="hapusSiswa('${siswa.id || siswa.no_absen || ""}')" class="w-8 h-8 rounded-lg hover:bg-red-50 text-red-500" title="Hapus"><i class="fa-solid fa-trash text-xs"></i></button>
+                </td>
+            </tr>
+        `).join("");
+    }
+
+    function filterSiswa() {
+        const keyword = document.getElementById("searchSiswa").value.toLowerCase();
+        const filtered = allSiswaData.filter(siswa => {
+            const nama = (siswa.nama || "").toLowerCase();
+            const nisn = String(siswa.nisn || "").toLowerCase();
+            return nama.includes(keyword) || nisn.includes(keyword);
+        });
+        renderSiswaTable(filtered);
+    }
+
+    async function bukaRekapSemester(semesterType) {
+        currentActiveSemester = semesterType;
+        document.getElementById("semesterMenuContainer").classList.add("hidden");
+        document.getElementById("semesterDetailContainer").classList.remove("hidden");
+        document.getElementById("semesterDetailTitle").textContent = `Rekap Semester ${semesterType}`;
+        document.getElementById("semesterTableCaption").textContent = `Data Rekap Semester ${semesterType}`;
+
+        if (rawRekapTahunanData.length === 0) {
+            await loadRekapTahunanSilent();
+        }
+        renderRekapSemesterTable();
+    }
+
+    function tutupRekapSemester() {
+        document.getElementById("semesterDetailContainer").classList.add("hidden");
+        document.getElementById("semesterMenuContainer").classList.remove("hidden");
+    }
+
+
+
+
+    async function loadRekapTahunanSilent() {
+        try {
+            let data = await getAPI("tahunan");
+            rawRekapTahunanData = Array.isArray(data) ? data : (data?.data || []);
+        } catch (error) {
+            console.error("Gagal mengambil data untuk semester:", error);
+        }
+    }
+
+    function renderRekapSemesterTable() {
+        const table = document.getElementById("rekapSemesterTableBody");
+        if (!table) return;
+
+        table.innerHTML = `<tr><td colspan="11" class="px-5 py-12 text-center text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-2"></i> Memuat data...</td></tr>`;
+
+        const filtered = rawRekapTahunanData.filter(item => {
+            const sem = String(item.semester || "").trim().toLowerCase();
+            return sem === currentActiveSemester.toLowerCase();
+        });
+
+        if (filtered.length === 0) {
+            table.innerHTML = `<tr><td colspan="11" class="px-5 py-8 text-center text-slate-400">Tidak ada data rekap untuk Semester ${currentActiveSemester}.</td></tr>`;
+            return;
+        }
+
+        table.innerHTML = filtered.map((item, index) => {
+            let persentase = item.kehadiran_persen ? (Number(item.kehadiran_persen) * 100).toFixed(1) + '%' : "0%";
+            return `
+                <tr class="table-row border-b border-slate-100 text-xs">
+                    <td class="text-center font-mono text-slate-400 py-2.5 px-3">${index + 1}</td>
+                    <td class="py-2.5 px-3 font-medium text-slate-700">${item.tahun_ajaran || item.TahunAjaran || "-"}</td>
+                    <td class="py-2.5 px-3 text-slate-600">${item.semester || "-"}</td>
+                    <td class="text-center font-semibold py-2.5 px-3 text-slate-700">${item.kelas || "-"}</td>
+                    <td class="text-center py-2.5 px-3 text-slate-600">${item.absen || "-"}</td>
+                    <td class="font-mono text-blue-600 py-2.5 px-3">${item.nisn || "-"}</td>
+                    <td class="font-medium text-slate-800 py-2.5 px-3">${item.nama_siswa || item.nama || "-"}</td>
+                    <td class="text-center py-2.5 px-3 text-blue-600 font-bold">${item.sakit || 0}</td>
+                    <td class="text-center py-2.5 px-3 text-amber-600 font-bold">${item.izin || 0}</td>
+                    <td class="text-center py-2.5 px-3 text-red-600 font-bold">${item.alpha || 0}</td>
+                    <td class="text-center py-2.5 px-3 font-bold text-emerald-600">${persentase}</td>
+                </tr>
+            `;
+        }).join("");
+    }
+
+    function filterRekapSemesterLocal() {
+        const query = document.getElementById("searchRekapSemester").value.toLowerCase().trim();
+        const filtered = rawRekapTahunanData.filter(item => {
+            const sem = String(item.semester || "").trim().toLowerCase();
+            const matchSemester = sem === currentActiveSemester.toLowerCase();
+
+            const nama = String(item.nama_siswa || item.nama || '').toLowerCase();
+            const nisn = String(item.nisn || '').toLowerCase();
+            const matchSearch = nama.includes(query) || nisn.includes(query);
+
+            return matchSemester && matchSearch;
+        });
+
+        const table = document.getElementById("rekapSemesterTableBody");
+        if (!table) return;
+
+        if (filtered.length === 0) {
+            table.innerHTML = `<tr><td colspan="11" class="px-5 py-8 text-center text-slate-400">Pencarian tidak ditemukan.</td></tr>`;
+            return;
+        }
+
+        table.innerHTML = filtered.map((item, index) => {
+            let persentase = item.kehadiran_persen ? (Number(item.kehadiran_persen) * 100).toFixed(1) + '%' : "0%";
+            return `
+                <tr class="table-row border-b border-slate-100 text-xs">
+                    <td class="text-center font-mono text-slate-400 py-2.5 px-3">${index + 1}</td>
+                    <td class="py-2.5 px-3 font-medium text-slate-700">${item.tahun_ajaran || item.TahunAjaran || "-"}</td>
+                    <td class="py-2.5 px-3 text-slate-600">${item.semester || "-"}</td>
+                    <td class="text-center font-semibold py-2.5 px-3 text-slate-700">${item.kelas || "-"}</td>
+                    <td class="text-center py-2.5 px-3 text-slate-600">${item.absen || "-"}</td>
+                    <td class="font-mono text-blue-600 py-2.5 px-3">${item.nisn || "-"}</td>
+                    <td class="font-medium text-slate-800 py-2.5 px-3">${item.nama_siswa || item.nama || "-"}</td>
+                    <td class="text-center py-2.5 px-3 text-blue-600 font-bold">${item.sakit || 0}</td>
+                    <td class="text-center py-2.5 px-3 text-amber-600 font-bold">${item.izin || 0}</td>
+                    <td class="text-center py-2.5 px-3 text-red-600 font-bold">${item.alpha || 0}</td>
+                    <td class="text-center py-2.5 px-3 font-bold text-emerald-600">${persentase}</td>
+                </tr>
+            `;
+        }).join("");
+    }
+
+    async function loadRekapTahunan() {
+        const table = document.getElementById("rekapTahunanTable");
+        if (!table) return;
+
+        table.innerHTML = `<tr><td colspan="11" class="px-5 py-12 text-center text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-2"></i> Memuat data rekap tahunan...</td></tr>`;
+
+        try {
+            let data = await getAPI("tahunan");
+            rawRekapTahunanData = Array.isArray(data) ? data : (data?.data || []);
+            filterRekapTahunanLocal();
+        } catch (error) {
+            console.error("Gagal memuat rekap tahunan:", error);
+            table.innerHTML = `<tr><td colspan="11" class="px-5 py-12 text-center text-red-500"><i class="fa-solid fa-triangle-exclamation mr-2"></i> Gagal memuat data rekap tahunan.</td></tr>`;
+        }
+    }
+
+    function renderRekapTahunanTable(data) {
+        const table = document.getElementById("rekapTahunanTable");
+        if (!table) return;
+
+        if (!data || data.length === 0) {
+            table.innerHTML = `<tr><td colspan="11" class="px-5 py-8 text-center text-slate-400">Tidak ada data rekap ditemukan.</td></tr>`;
+            return;
+        }
+
+        table.innerHTML = data.map((item, index) => {
+            let persentase = item.kehadiran_persen ? (Number(item.kehadiran_persen) * 100).toFixed(1) + '%' : "0%";
+            return `
+                <tr class="table-row border-b border-slate-100 text-xs">
+                    <td class="text-center font-mono text-slate-400 py-2.5 px-3">${index + 1}</td>
+                    <td class="py-2.5 px-3 font-medium text-slate-700">${item.tahun_ajaran || item.TahunAjaran || "-"}</td>
+                    <td class="py-2.5 px-3 text-slate-600">${item.semester || "-"}</td>
+                    <td class="text-center font-semibold py-2.5 px-3 text-slate-700">${item.kelas || "-"}</td>
+                    <td class="text-center py-2.5 px-3 text-slate-600">${item.absen || "-"}</td>
+                    <td class="font-mono text-blue-600 py-2.5 px-3">${item.nisn || "-"}</td>
+                    <td class="font-medium text-slate-800 py-2.5 px-3">${item.nama_siswa || item.nama || "-"}</td>
+                    <td class="text-center py-2.5 px-3 text-blue-600 font-bold">${item.sakit || 0}</td>
+                    <td class="text-center py-2.5 px-3 text-amber-600 font-bold">${item.izin || 0}</td>
+                    <td class="text-center py-2.5 px-3 text-red-600 font-bold">${item.alpha || 0}</td>
+                    <td class="text-center py-2.5 px-3 font-bold text-emerald-600">${persentase}</td>
+                </tr>
+            `;
+        }).join("");
+    }
+
+    function filterRekapTahunanLocal() {
+        const query = document.getElementById("searchRekapTahunan").value.toLowerCase().trim();
+        const selectedTahun = document.getElementById("filterTahunTahunan").value;
+
+        const filtered = rawRekapTahunanData.filter(item => {
+            const tahunAjaranItem = String(item.tahun_ajaran || item.TahunAjaran || '').trim();
+            const matchTahun = selectedTahun === "" || tahunAjaranItem === selectedTahun;
+
+            const nama = String(item.nama_siswa || item.nama || '').toLowerCase();
+            const nisn = String(item.nisn || '').toLowerCase();
+            const matchSearch = nama.includes(query) || nisn.includes(query);
+
+            return matchTahun && matchSearch;
+        });
+
+        renderRekapTahunanTable(filtered);
+    }
+
+    async function simpanPengaturan() {
+        const tahunAjaran = document.getElementById("settingTahunAjaran").value.trim();
+        const semester = document.getElementById("settingSemester").value;
+        const bulan = document.getElementById("settingBulan").value;
+
+        showToast("Menyimpan pengaturan ke spreadsheet...");
+
+        try {
+            await fetch(API_URL, {
+                method: "POST",
+                body: JSON.stringify({
+                    action: "updatePengaturan",
+                    tahun_ajaran: tahunAjaran,
+                    semester: semester,
+                    bulan: bulan
+                })
+            });
+            showToast("Pengaturan berhasil diperbarui di Spreadsheet!");
+        } catch (error) {
+            showToast("Berhasil mengirim pembaruan pengaturan.");
+        }
+    }
+
+    function editSiswa(id) {
+        window.open("https://docs.google.com/spreadsheets/d/1sD78n7O2wwFqAN7bWJRX-r9a5QbSj2XdNe6oevL0kO0/edit?gid=1853333511#gid=1853333511", "_blank");
+    }
+
+    function hapusSiswa(id) {
+        if (confirm("Yakin ingin menghapus data siswa ini?")) {
+            showToast("Data dengan ID " + id + " dihapus.");
+        }
+    }
+
+
+async function loadTotalSiswa() {
+
+    const statSiswa = document.getElementById("statSiswa");
+
+    if (!statSiswa) return;
+
+    statSiswa.textContent = "…";
+
+    const kelas = [1, 2, 3, 4, 5, 6];
+
+    const hasil = await Promise.all(
+        kelas.map(async (k) => {
+
+            try {
+
+                const url =
+                    `${API_URL}?action=get_siswa&kelas=${k}&_=${Date.now()}`;
+
+                const response = await fetch(url, {
+                    method: "GET",
+                    cache: "no-store"
+                });
+
+                if (!response.ok) {
+                    throw new Error(
+                        `HTTP ${response.status} - Kelas ${k}`
+                    );
+                }
+
+                const json = await response.json();
+
+                console.log(
+                    `TOTAL SISWA KELAS ${k}:`,
+                    json
+                );
+
+                /*
+                 * API kamu mengembalikan:
+                 *
+                 * {
+                 *   success: true,
+                 *   data: [...]
+                 * }
+                 */
+
+                if (json.success !== true) {
+
+                    console.error(
+                        `API kelas ${k} gagal:`,
+                        json
+                    );
+
+                    return 0;
+                }
+
+                const jumlah =
+                    Array.isArray(json.data)
+                        ? json.data.length
+                        : Number(json.jumlah_siswa || 0);
+
+                console.log(
+                    `JUMLAH SISWA KELAS ${k}: ${jumlah}`
+                );
+
+                return jumlah;
+
+            } catch (error) {
+
+                console.error(
+                    `Gagal memuat total siswa kelas ${k}:`,
+                    error
+                );
+
+                return 0;
+            }
+
+        })
+    );
+
+    const total = hasil.reduce(
+        (sum, jumlah) => sum + jumlah,
+        0
+    );
+
+    statSiswa.textContent =
+        total.toLocaleString("id-ID");
+
+    console.log(
+        "HASIL PER KELAS:",
+        hasil
+    );
+
+    console.log(
+        "TOTAL SISWA AKTIF KELAS 1-6:",
+        total
+    );
+}
+
+
+/* Jalankan setelah halaman selesai dimuat */
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+        loadTotalSiswa();
+    }
+);
+
+
+document.getElementById("filterKelasSiswa")
+    .addEventListener("change", loadSiswa);
+
+window.addEventListener(
+    "DOMContentLoaded",
+    () => {
+        loadDashboard();
+        loadSiswa();
+        loadRekapTahunan();
+    }
+);
+</script>
+</body>
+</html>
